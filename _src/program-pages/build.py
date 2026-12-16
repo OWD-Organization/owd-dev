@@ -68,9 +68,9 @@ GROWTH_LIST = ['Custom Website Design', 'Search Engine Optimization', 'Reputatio
 
 PAGES = {
   'local-seo': dict(
-    title="Local SEO + Google Business Profile | Outwork'em Digital",
-    desc="Local SEO from $350/month: we manage your Google Business Profile and give your website a light review and light updates. Month-to-month, 30 days' notice.",
-    h1='Local SEO + Google Business Profile Plan',
+    title="Local SEO for Home Service Companies | Outwork'em Digital",
+    desc="Local SEO for home service companies from $350/month. We manage your Google Business Profile and keep your site tuned for map pack leads. Month-to-month.",
+    h1='Local SEO for Home Service Companies',
     summary='Google Business Profile management plus a light website review and light website updates, for home service contractors who want to start with the basics.',
   ),
   'spark': dict(
@@ -279,9 +279,9 @@ def schema(key, url, faq):
       {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': ORIGIN + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'Programs & Pricing', 'item': ORIGIN + '/marketing-programs/'},
-        {'@type': 'ListItem', 'position': 3, 'name': p['name'], 'item': url}]},
-      {'@type': 'Service', '@id': url + '#service', 'name': p['name'], 'url': url,
-       'serviceType': 'Home service digital marketing', 'description': strip(pg['summary']),
+        {'@type': 'ListItem', 'position': 3, 'name': pg['h1'] if key == 'local-seo' else p['name'], 'item': url}]},
+      {'@type': 'Service', '@id': url + '#service', 'name': pg['h1'] if key == 'local-seo' else p['name'], 'url': url,
+       'serviceType': 'Home service digital marketing', 'description': strip(pg['desc'] if key == 'local-seo' else pg['summary']),
        'audience': {'@type': 'BusinessAudience', 'name': 'Home service contractors'},
        'areaServed': {'@type': 'Country', 'name': 'United States'},
        'provider': {'@type': 'ProfessionalService', '@id': ORIGIN + '/#organization', 'name': BRAND, 'url': ORIGIN + '/',
@@ -294,6 +294,13 @@ def schema(key, url, faq):
       {'@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': strip(q), 'acceptedAnswer': {'@type': 'Answer', 'text': strip(a)}} for q, a in faq]},
     ]
+    if key == 'local-seo':
+        graph.insert(1, {
+            '@type': 'WebPage', '@id': url + '#webpage', 'url': url,
+            'name': pg['title'], 'description': strip(pg['desc']), 'dateModified': '2026-12-08',
+            'isPartOf': {'@id': ORIGIN + '/#website'},
+            'publisher': {'@id': ORIGIN + '/#organization'},
+        })
     return json.dumps({'@context': 'https://schema.org', '@graph': graph}, indent=1, ensure_ascii=False).replace('</', '<\\/')
 
 
@@ -344,6 +351,16 @@ LSEO_FIT = ['Committed to excellent customer service', 'Focused on sustainable, 
   'Aware that Rome was not built in a day', 'Ready to play the long game', 'Looking to reduce paid advertising dependency']
 LSEO_NOFIT = ['Looking for quick, temporary fixes', 'Without a growth mindset', 'Satisfied with the status quo',
   'Short-term focused in your operations']
+LSEO_WHAT = ('Local SEO for home services is showing up in Google Maps and local search when homeowners look for a contractor nearby. '
+             'It covers your Google Business Profile and the site pages that match those searches.')
+LSEO_FAQ_TOP = [
+  ('How long does local SEO for home services take?',
+   'Local SEO for home services takes longer than paid ads, which can bring leads right away. It is a long-term strategy that builds authority and keeps producing map pack leads. Timing depends on your market and your Google Business Profile.'),
+  ('What is included in local SEO for home service companies?',
+   'Google Business Profile management, a light website review and light website updates. Website rebuilds and custom development are quoted separately.'),
+  ('How much does local SEO for home service companies cost?',
+   'Local SEO for home service companies starts at $350/month. Every plan is month-to-month, and you can cancel any time with 30 days&#8217; written notice.'),
+]
 LSEO_FAQ_MORE = [  # old page FAQs 01, 02, 04; 03 (lead counts / cost per lead) left out
   ('How long until I see results from Local SEO?',
    'Unlike paid advertising that delivers instant results, Local SEO is a long-term strategy. It builds lasting authority that delivers leads long-term.'),
@@ -470,9 +487,23 @@ def page(key):
     growth = key != 'local-seo'
     faq = faqs(key)
     faq_all = list(faq)
+    top = ''
     if key == 'local-seo':
         seen = {strip(q).lower() for q, _ in faq}
         faq_all += [x for x in LSEO_FAQ_MORE if strip(x[0]).lower() not in seen]
+        faq_all = list(LSEO_FAQ_TOP) + faq_all
+        top = f'''
+<!-- 1b · LOCAL SEO FOR HOME SERVICES -->
+<section class="pp-section wrap" aria-labelledby="what-hs-h">
+  <div class="section-head">
+    <div class="kicker"><span class="label">Local SEO for Home Services</span><span class="rule"></span></div>
+    <h2 id="what-hs-h">What is local SEO for home services?</h2>
+    <p class="lead">{LSEO_WHAT}</p>
+  </div>
+  <div class="accordion">
+{_acc(LSEO_FAQ_TOP, 1, 'hs')}  </div>
+</section>
+'''
     extra = lseo_extra(len(faq) + 1) if key == 'local-seo' else ''
     inc = ''
     for it in included(key):
@@ -555,7 +586,7 @@ def page(key):
 <!-- 1 · HERO -->
 <section class="pp-hero wrap">
   <nav class="pp-crumbs" aria-label="Breadcrumb"><ol>
-    <li><a href="/">Home</a></li><li><a href="/marketing-programs/">Programs &amp; Pricing</a></li><li><span aria-current="page">{p['name']}</span></li>
+    <li><a href="/">Home</a></li><li><a href="/marketing-programs/">Programs &amp; Pricing</a></li><li><span aria-current="page">{pg['h1'] if key == 'local-seo' else p['name']}</span></li>
   </ol></nav>
   <div class="pp-hero-grid">
     <div>
@@ -571,7 +602,7 @@ def page(key):
     {panel(key)}
   </div>
 </section>
-
+{top}
 <!-- 2 · WHAT'S INCLUDED -->
 <section class="pp-section wrap band" aria-labelledby="inc-h">
   <div class="section-head center">

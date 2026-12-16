@@ -471,6 +471,26 @@
       "permanent": true
     },
     {
+      "source": "/category/hvac-marketing/local-seo",
+      "destination": "/hvac-marketing/search-engine-optimization/local-seo-for-hvac-companies/",
+      "permanent": true
+    },
+    {
+      "source": "/category/hvac-marketing/local-seo/",
+      "destination": "/hvac-marketing/search-engine-optimization/local-seo-for-hvac-companies/",
+      "permanent": true
+    },
+    {
+      "source": "/category/hvac-marketing/local-seo/:path*",
+      "destination": "/hvac-marketing/search-engine-optimization/local-seo-for-hvac-companies/",
+      "permanent": true
+    },
+    {
+      "source": "/category/hvac-marketing/local-seo/:path*/",
+      "destination": "/hvac-marketing/search-engine-optimization/local-seo-for-hvac-companies/",
+      "permanent": true
+    },
+    {
       "source": "/category",
       "destination": "/home-service-marketing-academy/",
       "permanent": true
