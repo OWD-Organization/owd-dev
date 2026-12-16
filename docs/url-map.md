@@ -25,7 +25,7 @@ the existing permalink structure of /%category%/%postname%/.
 | `/hvac-marketing/2024-ultimate-guide-to-hvac-marketing-more-leads-jobs-roi/` | `hvac-marketing/2024-ultimate-guide-to-hvac-marketing-more-leads-jobs-roi/index.html` | live on production |
 | `/hvac-marketing/2025-digital-marketing-planning-workshop-for-hvac-home-service-contractors/` | `hvac-marketing/2025-digital-marketing-planning-workshop-for-hvac-home-service-contractors/index.html` | live on production |
 | `/hvac-marketing/5-proven-strategies-to-boost-your-hvac-website-conversion-rate/` | `hvac-marketing/5-proven-strategies-to-boost-your-hvac-website-conversion-rate/index.html` | live on production |
-| `/hvac-marketing/8-proven-strategies-to-dominate-google-map-pack-rankings-for-hvac-home-service-contractors/` | `hvac-marketing/8-proven-strategies-to-dominate-google-map-pack-rankings-for-hvac-home-service-contractors/index.html` | live on production |
+| `/hvac-marketing/8-proven-strategies-to-dominate-google-map-pack-rankings-for-hvac-home-service-contractors/` | `vercel.json` redirect | 301 to `/hvac-marketing/local-seo/how-to-dominate-google-maps/` |
 | `/hvac-marketing/database-reactivation-hvac-marketing/145000-from-past-customers-5-step-database-reactivation-strategy/` | `hvac-marketing/database-reactivation-hvac-marketing/145000-from-past-customers-5-step-database-reactivation-strategy/index.html` | live on production |
 | `/hvac-marketing/google-my-business-for-hvac/` | `hvac-marketing/google-my-business-for-hvac/index.html` | live on production |
 | `/hvac-marketing/guide-to-hvac-social-media-marketing/` | `hvac-marketing/guide-to-hvac-social-media-marketing/index.html` | live on production |

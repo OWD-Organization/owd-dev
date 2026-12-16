@@ -56,6 +56,36 @@
   ],
   "redirects": [
     {
+      "source": "/hvac-marketing/8-proven-strategies-to-dominate-google-map-pack-rankings-for-hvac-home-service-contractors",
+      "destination": "/hvac-marketing/local-seo/how-to-dominate-google-maps/",
+      "permanent": true
+    },
+    {
+      "source": "/hvac-marketing/8-proven-strategies-to-dominate-google-map-pack-rankings-for-hvac-home-service-contractors/",
+      "destination": "/hvac-marketing/local-seo/how-to-dominate-google-maps/",
+      "permanent": true
+    },
+    {
+      "source": "/hvac-marketing/local-seo/how-much-should-an-hvac-company-spend-on-seo",
+      "destination": "/hvac-marketing/local-seo/how-much-does-seo-cost-for-hvac-companies/",
+      "permanent": true
+    },
+    {
+      "source": "/hvac-marketing/local-seo/how-much-should-an-hvac-company-spend-on-seo/",
+      "destination": "/hvac-marketing/local-seo/how-much-does-seo-cost-for-hvac-companies/",
+      "permanent": true
+    },
+    {
+      "source": "/how-much-should-an-hvac-company-spend-on-seo",
+      "destination": "/hvac-marketing/local-seo/how-much-does-seo-cost-for-hvac-companies/",
+      "permanent": true
+    },
+    {
+      "source": "/how-much-should-an-hvac-company-spend-on-seo/",
+      "destination": "/hvac-marketing/local-seo/how-much-does-seo-cost-for-hvac-companies/",
+      "permanent": true
+    },
+    {
       "source": "/marketing-services/local-seo-services/",
       "destination": "https://www.outworkemdigital.com/marketing-programs/local-seo/",
       "permanent": true
