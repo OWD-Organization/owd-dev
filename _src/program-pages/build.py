@@ -368,6 +368,8 @@ LSEO_FAQ_MORE = [  # old page FAQs 01, 02, 04; 03 (lead counts / cost per lead) 
    'No. The Local SEO plan works with your current site. A strong site can still amplify your Map Pack results. Service area pages, schema markup and page speed all help you rank. Our growth programs (Spark, Expand and Conquer) include a custom website.'),
   ('Do you guarantee rankings or results?',
    'No ethical agency can guarantee specific rankings: Google&#8217;s algorithm is outside anyone&#8217;s control, and anyone promising a specific Map Pack position is not being straight with you.'),
+  ('How can local SEO and profile management share work without duplicating it for contractors?',
+   'Local SEO and profile management share work when each task has one owner. Profile edits stay on Google Business Profile. Site edits stay on the website, so the same facts are not written twice.'),
 ]
 
 def _list(items, icon, cls='pp-list'):
