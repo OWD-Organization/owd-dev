@@ -135,7 +135,8 @@ def inc_channels(n):
     more = ('/marketing-services/ppc-advertising-services/', 'More about pay-per-click ads')
     if n == 3:
         return [
-          dict(icon='ads_click', title='Google ads', channel=True, more=more, paras=['Pay-per-click ' + AD_GOOGLE.split(' ', 1)[1]]),
+          dict(icon='ads_click', title='Google ads', channel=True, more=more, paras=['Pay-per-click ' + AD_GOOGLE.split(' ', 1)[1]],
+               links=['Planning your ad spend? Read our <a href="/hvac-marketing/pay-per-click-advertising/hvac-ppc-campaign-strategies/">HVAC PPC campaign strategies</a> first.']),
           dict(icon='share', title='Meta ads (Facebook and Instagram)', channel=True, paras=[AD_META]),
           dict(icon='smart_toy', title='ChatGPT ads', channel=True, wide=True, paras=['Ads ' + AD_CHATGPT.split(' ', 1)[1]]),
         ]
@@ -150,7 +151,11 @@ INC_GBP = dict(icon='pin_drop', title='Google Business Profile management', para
   # local-seo-services "Why Local SEO"
   'Your Google Business Profile is what homeowners see in Google Maps and the Map Pack when they search for a contractor near them. When homeowners need home services they turn to Google first, and the contractor who shows up in the Map Pack gets the call.',
   # local-seo-services FAQ 02 (NAP consistency is a Local SEO ranking signal)
-  'We manage your profile for you. Consistent business information, meaning your name, address and phone number, is one of the signals Google uses for local rankings.'])
+  'We manage your profile for you. Consistent business information, meaning your name, address and phone number, is one of the signals Google uses for local rankings.'],
+  # internal links, each rendered on its own line after the paragraphs above
+  links=[
+  'Some homeowners now ask ChatGPT for a contractor too. OpenAI has not said that a Google Business Profile feeds ChatGPT. Keeping the facts matched still helps. Read about a <a href="/chatgpt-business-listing/" style="color:var(--orange-text)">ChatGPT business listing</a>.',
+  'Want the background first? Read our <a href="/hvac-marketing/search-engine-optimization/local-seo-for-hvac-companies/">guide to local SEO for HVAC companies</a>, the <a href="/hvac-marketing/local-seo-tactics-for-hvac-contractors-to-maximize-visibility/">local SEO tactics checklist for HVAC contractors</a>, how <a href="/hvac-marketing/search-engine-optimization/seo-link-building-for-hvac/">link building for HVAC websites</a> builds authority, and the <a href="/hvac-marketing/local-seo/how-to-dominate-google-maps/">8 proven strategies to win the Google Map Pack</a>, or watch the <a href="/hvac-marketing/search-engine-optimization/2024-seo-forumla-replay/">HVAC local SEO formula workshop replay</a>. For the bigger picture, see our <a href="/hvac-marketing/search-engine-optimization/guide-to-seo-for-hvac-contractors/">complete guide to SEO for HVAC contractors</a>.'])
 INC_REVIEW = dict(icon='fact_check', title='Light website review', paras=[
   # local-seo-services FAQ 02
   'Homeowners who find you on Maps click through to your website, and if they land on a slow, confusing or outdated page, they leave. Service area pages, schema markup, consistent business information and page speed all affect how you rank in the Map Pack, which is why the plan includes a light review of your current site.'])
@@ -372,18 +377,25 @@ LSEO_FAQ_MORE = [  # old page FAQs 01, 02, 04; 03 (lead counts / cost per lead) 
    'Local SEO and profile management share work when each task has one owner. Profile edits stay on Google Business Profile. Site edits stay on the website, so the same facts are not written twice.'),
 ]
 
+H3_QUESTIONS = {'How can local SEO and profile management share work without duplicating it for contractors?'}
+H3_STYLE = '<style>.acc-h{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}.acc-h .acc-trigger{font:inherit;color:inherit}</style>\n'
+
 def _list(items, icon, cls='pp-list'):
     return f'<ul class="{cls}">' + ''.join(f'<li>{ic(icon)}<span>{x}</span></li>' for x in items) + '</ul>'
 
 def _acc(items, start, prefix='faq'):
     out = ''
     for n, (q, a) in enumerate(items, start):
+        h = q in H3_QUESTIONS
+        h_open = '<h3 class="acc-h">' if h else ''
+        h_close = '</h3>' if h else ''
+        btn_type = ' type="button"' if h else ''
         out += f"""    <div class="acc-item">
-      <button class="acc-trigger" aria-expanded="false" aria-controls="{prefix}-{n}" id="{prefix}-q{n}">
+      {h_open}<button class="acc-trigger"{btn_type} aria-expanded="false" aria-controls="{prefix}-{n}" id="{prefix}-q{n}">
         <span class="acc-n">{n:02d}</span>
         <span class="acc-head">{q}</span>
         {ic('expand_more', ' acc-icon')}
-      </button>
+      </button>{h_close}
       <div class="acc-body" id="{prefix}-{n}" role="region" aria-labelledby="{prefix}-q{n}"><div class="acc-inner"><p>{a}</p></div></div>
     </div>
 """
@@ -539,6 +551,7 @@ def page(key):
     inc = ''
     for it in included(key):
         paras = ''.join(f'<p>{x}</p>' for x in it['paras'])
+        paras += ''.join(f'\n      <p>{x}</p>' for x in it.get('links', []))
         more = f'<a class="pp-inc-more" href="{it["more"][0]}">{it["more"][1]} {ic("arrow_forward")}</a>' if it.get('more') else ''
         inc += f'''    <article class="pp-inc{' pp-channel' if it.get('channel') else ''}{' pp-wide' if it.get('wide') else ''}">
       <div class="pp-inc-ic">{ic(it['icon'])}</div>
@@ -604,11 +617,13 @@ def page(key):
 {FONTS}
 <link rel="stylesheet" href="/css/service.afac007f00.css">
 <link rel="stylesheet" href="{CSS_HREF}">
-{THEME}
+{H3_STYLE if key == 'local-seo' else ''}{THEME}
 <script type="application/ld+json">
 {schema(key, url, faq_all)}
 </script>
 {ICONS}
+<link rel="stylesheet" href="/css/nav-hover.css">
+<script defer src="/js/nav-hover.js"></script>
 </head>
 <body>
 <!-- Generated by _src/program-pages/build.py (shared program-page layout). Edit the source, then rebuild. -->
@@ -719,6 +734,7 @@ def page(key):
 {open(os.path.join(SRC, 'page.js')).read()}
 <script defer src="/js/a11y-widget.js"></script>
 <script defer src="/js/cookie-consent.js"></script>
+<script defer src="/js/chatgpt-popup.js"></script>
 <script defer src="/js/nav-a11y.js"></script>
 </body>
 </html>
