@@ -150,6 +150,13 @@
   text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-top:2px}
 .hub-more:hover{text-decoration:underline;text-underline-offset:3px}
 .hub-more .material-symbols-outlined{font-size:16px}
+.hub-filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.hub-filter{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--copy);background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.hub-filter:hover,.hub-filter[aria-pressed="true"]{color:var(--orange-text);border-color:var(--orange);
+  background:var(--orange-tint)}
+.hub-card[hidden]{display:none}
 @media(max-width:900px){
   .hub-card,.hub-card.reverse{grid-template-columns:1fr}
   .hub-card.reverse .hub-media{order:1}
@@ -458,10 +465,20 @@ a.f-social{width:44px;height:44px;text-decoration:none}
   <div class="section-head">
     <div class="kicker"><span class="label">The Work</span><span class="rule"></span></div>
     <h2>Five Builds, Five Sets of Numbers</h2>
+    <p class="lead">Filter by trade to scan HVAC, remodeling, pool, roofing, and windows and exteriors work.</p>
   </div>
 
-  <div class="hub-list">
-    <article class="hub-card">
+  <div class="hub-filters" role="group" aria-label="Filter case studies by trade">
+    <button class="hub-filter" type="button" data-trade="all" aria-pressed="true">All trades</button>
+    <button class="hub-filter" type="button" data-trade="hvac" aria-pressed="false">HVAC</button>
+    <button class="hub-filter" type="button" data-trade="remodeling" aria-pressed="false">Remodeling</button>
+    <button class="hub-filter" type="button" data-trade="pool" aria-pressed="false">Pool</button>
+    <button class="hub-filter" type="button" data-trade="roofing" aria-pressed="false">Roofing</button>
+    <button class="hub-filter" type="button" data-trade="exteriors" aria-pressed="false">Windows &amp; Exteriors</button>
+  </div>
+
+  <div class="hub-list" id="hubList">
+    <article class="hub-card" data-trade="hvac">
       <div class="hub-media"><img src="/img/case-study-comfort-one.webp" width="1024" height="683" alt="The Comfort One Air Conditioning team" loading="lazy" decoding="async"></div>
       <div class="hub-body">
         <span class="hub-kicker">HVAC Contractor Case Study</span>
@@ -478,7 +495,7 @@ a.f-social{width:44px;height:44px;text-decoration:none}
         <a class="hub-more" href="/case-studies/comfort-one-air-conditioning-case-study/">Read the case study <span class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
       </div>
     </article>
-    <article class="hub-card reverse">
+    <article class="hub-card reverse" data-trade="remodeling">
       <div class="hub-media"><img src="/img/case-study-janecek.webp" width="800" height="450" alt="A Janecek Construction remodeling project" loading="lazy" decoding="async"></div>
       <div class="hub-body">
         <span class="hub-kicker">Construction &amp; Remodeling Case Study</span>
@@ -495,7 +512,7 @@ a.f-social{width:44px;height:44px;text-decoration:none}
         <a class="hub-more" href="/case-studies/janecek-construction-remodeling-case-study/">Read the case study <span class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
       </div>
     </article>
-    <article class="hub-card">
+    <article class="hub-card" data-trade="pool">
       <div class="hub-media"><img src="/img/case-study-pool-boys.webp" width="1600" height="900" alt="A Pool Boys service technician at work" loading="lazy" decoding="async"></div>
       <div class="hub-body">
         <span class="hub-kicker">Pool Service Case Study</span>
@@ -510,7 +527,7 @@ a.f-social{width:44px;height:44px;text-decoration:none}
         <a class="hub-more" href="/case-studies/pool-boys-case-study/">Read the case study <span class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
       </div>
     </article>
-    <article class="hub-card reverse">
+    <article class="hub-card reverse" data-trade="roofing">
       <div class="hub-media"><img src="/img/case-study-desert-state-roofing.webp" width="1600" height="754" alt="A Desert State Roofing crew on a roof" loading="lazy" decoding="async"></div>
       <div class="hub-body">
         <span class="hub-kicker">Roofing Contractor Case Study</span>
@@ -525,7 +542,7 @@ a.f-social{width:44px;height:44px;text-decoration:none}
         <a class="hub-more" href="/case-studies/desert-state-roofing-case-study/">Read the case study <span class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
       </div>
     </article>
-    <article class="hub-card">
+    <article class="hub-card" data-trade="exteriors">
       <div class="hub-media"><img src="/img/case-study-integrity-exterior.webp" width="1600" height="1200" alt="A bay window installed by Integrity Exterior Solutions" loading="lazy" decoding="async"></div>
       <div class="hub-body">
         <span class="hub-kicker">Window Contractor Case Study</span>
@@ -721,6 +738,18 @@ a.f-social{width:44px;height:44px;text-decoration:none}
     });
   });
   document.addEventListener('click', function(){ navItems.forEach(function(i){ setDrop(i, false); }); });
+
+  var filters = [].slice.call(document.querySelectorAll('.hub-filter'));
+  var cards = [].slice.call(document.querySelectorAll('.hub-card[data-trade]'));
+  filters.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var trade = btn.getAttribute('data-trade');
+      filters.forEach(function(other){ other.setAttribute('aria-pressed', other === btn ? 'true' : 'false'); });
+      cards.forEach(function(card){
+        card.hidden = trade !== 'all' && card.getAttribute('data-trade') !== trade;
+      });
+    });
+  });
 })();
 </script>
 
