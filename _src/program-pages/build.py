@@ -36,7 +36,7 @@ open(os.path.join(ROOT, CSS_HREF.lstrip('/')), 'w').write(
 
 # ------------------------------------------------------- chrome from homepage
 home = rd('index.html')
-ANALYTICS = home[home.index('<script>'):home.index('</script>') + 9]
+ANALYTICS = re.search(r'<script>\s*/\* Analytics, ported from the live WordPress header:.*?</script>', home, re.S).group(0)
 FONTS = '\n'.join(l for l in home.split('\n') if l.startswith(('<link','<noscript','<style id="icons-css"')) and ('fonts.g' in l or '/fonts' in l or 'icons-wait' in l) or 'icons-wait' in l and l.startswith(('<script','(function')))
 THEME = re.search(r'<script>\s*/\* Dark is the default.*?</script>', home, re.S).group(0)
 ICONS = '\n'.join(l for l in home.split('\n') if l.startswith('<link rel="icon"') or l.startswith('<link rel="apple-touch-icon"'))
@@ -297,7 +297,7 @@ def schema(key, url, faq):
     if key == 'local-seo':
         graph.insert(1, {
             '@type': 'WebPage', '@id': url + '#webpage', 'url': url,
-            'name': pg['title'], 'description': strip(pg['desc']), 'dateModified': '2026-12-08',
+            'name': pg['title'], 'description': strip(pg['desc']), 'dateModified': '2026-12-23',
             'isPartOf': {'@id': ORIGIN + '/#website'},
             'publisher': {'@id': ORIGIN + '/#organization'},
         })
@@ -507,6 +507,35 @@ def page(key):
 </section>
 '''
     extra = lseo_extra(len(faq) + 1) if key == 'local-seo' else ''
+    where = ''
+    if key == 'local-seo':
+        where = '''
+<!-- 1c · WHERE WE WORK -->
+<section class="pp-section wrap" aria-labelledby="where-h">
+  <div class="section-head">
+    <div class="kicker"><span class="label">Where We Work</span><span class="rule"></span></div>
+    <h2 id="where-h">Where We Work</h2>
+    <p class="lead">Outwork&#8217;em Digital serves home service businesses nationwide across the US. The markets below are the client cities and regions already named in our case studies and client news on this site.</p>
+  </div>
+  <div class="pp-inc-grid">
+    <article class="pp-inc">
+      <div class="pp-inc-ic">''' + ic('pin_drop') + '''</div>
+      <h3>Arizona</h3>
+      <p>Phoenix, Scottsdale, Cave Creek, Paradise Valley, Anthem, North Phoenix, and the Phoenix Valley.</p>
+    </article>
+    <article class="pp-inc">
+      <div class="pp-inc-ic">''' + ic('pin_drop') + '''</div>
+      <h3>Texas, Ohio, and Nebraska</h3>
+      <p>League City, TX. Chardon and Northeast Ohio. Lincoln, NE.</p>
+    </article>
+    <article class="pp-inc pp-wide">
+      <div class="pp-inc-ic">''' + ic('pin_drop') + '''</div>
+      <h3>Colorado and North Dakota</h3>
+      <p>Littleton, CO. Fargo and West Fargo, ND. These markets come from published client work, not a city-page list.</p>
+    </article>
+  </div>
+</section>
+'''
     inc = ''
     for it in included(key):
         paras = ''.join(f'<p>{x}</p>' for x in it['paras'])
@@ -545,13 +574,13 @@ def page(key):
     /* Microsoft Clarity -- z9i7znce5k. The clarity() queue is ready right away;
        the tag itself downloads on the visitor's first scroll, tap, click, key
        press or mouse move (or 10 s after load), so it doesn't slow the page. */
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        (c.__owdLater=c.__owdLater||[]).push(function(){
+    (function(c,l,a,r,i,t,y){{
+        c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
+        (c.__owdLater=c.__owdLater||[]).push(function(){{
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        });
-    })(window, document, "clarity", "script", "z9i7znce5k");
+        }});
+    }})(window, document, "clarity", "script", "z9i7znce5k");
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {ANALYTICS}
@@ -604,7 +633,7 @@ def page(key):
     {panel(key)}
   </div>
 </section>
-{top}
+{top}{where}
 <!-- 2 · WHAT'S INCLUDED -->
 <section class="pp-section wrap band" aria-labelledby="inc-h">
   <div class="section-head center">
