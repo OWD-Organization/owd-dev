@@ -1,8 +1,10 @@
-"""Trade pages: /who-we-serve/{plumbers,electricians}/.
+"""Trade pages: /who-we-serve/{plumbers,electricians,roofing,remodeling}/.
 
 Built by build.py (run that, not this file) so they share the program pages'
 layout, chrome and stylesheet. Copy is the SEO team's doc "OWD Plumber &
-Electrician Pages - SEO Copy (Ready for Dev)", Dec 24, 2026.
+Electrician Pages - SEO Copy (Ready for Dev)", Dec 24, 2026. Roofing and
+remodeling copy is a draft built from the published case studies, pending SEO
+review.
 Deliberately not linked from any menu.
 """
 import html, json, os
@@ -155,6 +157,118 @@ ELECTRICIANS = dict(
   cta='Book a discovery call and we will look at your market, your competition, and what is realistic for your electrical company.',
 )
 
+ROOFING = dict(
+  slug='roofing', crumb='Roofing', chip='Roofing Contractors', service_type='Roofing company digital marketing',
+  audience='Roofing companies',
+  title="SEO and Marketing for Roofers | Outwork'em Digital",
+  desc='SEO and marketing for roofing companies. See how a Cave Creek roofer went from 10-12 monthly calls to 43 with no paid ads. Book a call.',
+  h1='SEO and Marketing for Roofers',
+  intro="Outwork'em Digital builds SEO and marketing for roofing companies that want more calls than referrals alone bring in. We handle your Google Business Profile, your website, reviews, and ads, and we track the calls that come from them.",
+  image=('/img/who-we-serve-roofing.webp', 1600, 893, 'A roofing crew installing shingles on a residential roof'),
+  focus='center',
+  sections=[
+    ('cards', 'What does marketing for roofing contractors include?',
+     "It is the work that helps homeowners find your roofing company and call you. At Outwork'em Digital it covers your website, local SEO, Google Business Profile, reviews, Google Local Services Ads, and paid ads.",
+     [card('web', 'Website design', 'Service pages for repairs, replacements, and inspections, with a clear phone number on every screen.', MK + 'website-design-services/', 'website design services'),
+      card('pin_drop', 'Local SEO and Google Business Profile', 'Your profile and site pages set up so you show up when someone nearby searches for a roofer.', '/marketing-programs/local-seo/', 'Local SEO for home service companies'),
+      card('search', 'Organic SEO', 'Service and area pages written around the roofs you work on and the weather they face.', MK + 'organic-seo-services/', 'organic SEO services'),
+      card('star_rate', 'Reputation management', 'Review requests after each job and replies to reviews.', MK + 'reputation-management-services/', 'reputation management for home services'),
+      card('storefront', 'Google Local Services Ads', 'Pay-per-lead ads at the top of Google.', MK + 'local-services-ads/', 'Local Services Ads management'),
+      card('ads_click', 'PPC advertising', 'Google, Meta, or ChatGPT ads for the jobs you want more of.', MK + 'ppc-advertising-services/', 'PPC advertising services')]),
+    ('text', 'How did a Cave Creek roofer grow without paid ads?',
+     ['Desert State Roofing had served the Phoenix Valley since 2016, but very few people found it on Google and some of its service pages were not indexed. We built an organic program around the areas and customers it wanted.'],
+     [('Indexing fixes:', 'We found the service pages Google was skipping, cleared duplicate URLs, and resubmitted the priority pages.'),
+      ('Service page rewrites:', 'Copy built around its seven service area cities and Arizona triggers such as monsoon season, heat, and UV exposure.'),
+      ('Google Business Profile:', 'A consistent posting calendar and updated services, categories, and Q&A.'),
+      ('Internal linking:', 'Links from blog posts and area pages to the main services.')],
+     a('/case-studies/desert-state-roofing-case-study/', 'Read the Desert State Roofing case study')),
+    ('compare', 'What results can a roofing SEO program bring?',
+     'These are the Desert State Roofing results from July 2025 to June 2026. Every market is different, so they are not a promise for yours.',
+     [('Monthly phone calls (online)', '10-12', '43'),
+      ('Google search impressions (12 months)', '47.9K', '168K'),
+      ('Website clicks from the profile', '17', '150+'),
+      ('Organic clicks to the site (12 months)', 'About 125', '350'),
+      ('Average search position', '35.5', '22.1')]),
+    ('text', 'Why does reputation management matter for roofers?',
+     ['A roof is a large purchase, so homeowners read reviews before they call. Recent, genuine reviews and quick replies make your company look like the safe choice.',
+      'Our system sends a review request by text and email after each completed job. We watch reviews across platforms and reply to them. We never gate reviews or ask only happy customers to leave one.'],
+     [], a(*REP)),
+    ('text', 'How can a roofing company answer leads faster?',
+     ['After a storm many homeowners call more than one roofer. Automatic replies, call routing, and after-hours coverage keep a missed call from becoming a competitor\'s job. Our growth programs include a speed-to-lead system.'],
+     [], a(*SPEED)),
+    ('pricing', 'How much does SEO cost for a roofing company?',
+     'SEO for a roofing company starts at $350/month with our Local SEO + Google Business Profile plan. Full growth programs that add a custom website, SEO, reviews, Local Services Ads, and paid ads start at $2,500/month.'),
+  ],
+  faq_h2='Frequently asked questions about roofing marketing',
+  faq=[
+    ('How much does roofing SEO cost?', 'Roofing SEO starts at $350/month with our Local SEO + Google Business Profile plan. Growth programs with a custom website, SEO, reviews, and ads start at $2,500/month. Every plan is month-to-month.'),
+    ('How long does SEO take for a roofing company?', 'SEO takes longer than paid ads, which can bring leads sooner. SEO builds over time, and timing depends on your market, your competition, and your Google Business Profile.'),
+    ('Can a roofing company get leads without paid ads?', 'It can. Desert State Roofing reached 43 monthly phone calls from organic work alone. How far that goes depends on your market and competition.'),
+    ('Do you guarantee first-page rankings for roofers?', "No. No ethical agency can guarantee specific rankings, because Google's algorithm is outside anyone's control. We focus on steady work and clear monthly reporting."),
+    ('Do I own my roofing website?', 'Yes. You get full ownership of your website and hosting.'),
+    ('Do you work with only one roofer per area?', 'Yes. We accept one home service company per industry per service area, so we never market a direct competitor in your market.'),
+  ],
+  cta_h2='Ready to get more roofing calls?',
+  cta='Book a discovery call and we will look at your market, your competition, and what is realistic for your roofing company.',
+)
+
+REMODELING = dict(
+  slug='remodeling', crumb='Remodeling', chip='Remodeling Contractors', service_type='Remodeling company digital marketing',
+  audience='Remodeling companies',
+  title="SEO and Marketing for Remodelers | Outwork'em Digital",
+  desc='SEO and marketing for remodeling companies. See how an Ohio remodeler reached 130 top-3 map pack rankings and 300% more lead flow. Book a call.',
+  h1='SEO and Marketing for Remodelers',
+  intro="Outwork'em Digital builds SEO and marketing for remodeling companies that want steady inquiries for kitchens, bathrooms, basements, and additions. We handle your website, Google Business Profile, reviews, and ads, and we track the leads that come from them.",
+  image=('/img/who-we-serve-general-contractors.webp', 1600, 893, 'A contractor reviewing plans inside a framed home addition'),
+  focus='center',
+  sections=[
+    ('cards', 'What does marketing for remodeling contractors include?',
+     "It is the work that helps homeowners find your remodeling company, trust your work, and reach out. At Outwork'em Digital it covers your website, local SEO, Google Business Profile, reviews, Google Local Services Ads, and paid ads.",
+     [card('web', 'Website design', 'Project galleries, a page for each service, and short forms built for remodeling prospects.', MK + 'website-design-services/', 'website design services'),
+      card('pin_drop', 'Local SEO and Google Business Profile', 'Your profile and site pages set up for the towns you want projects in.', '/marketing-programs/local-seo/', 'Local SEO for home service companies'),
+      card('search', 'Organic SEO', 'Pages and content that match how homeowners research a remodel.', MK + 'organic-seo-services/', 'organic SEO services'),
+      card('star_rate', 'Reputation management', 'Review requests after each project and replies to reviews.', MK + 'reputation-management-services/', 'reputation management for home services'),
+      card('storefront', 'Google Local Services Ads', 'Pay-per-lead ads at the top of Google.', MK + 'local-services-ads/', 'Local Services Ads management'),
+      card('ads_click', 'PPC advertising', 'Google, Meta, or ChatGPT ads for the projects you want more of.', MK + 'ppc-advertising-services/', 'PPC advertising services')]),
+    ('text', 'How did an Ohio remodeler win back local search?',
+     ['Janecek Construction & Remodeling, a father-son company established in 1991, lost its Google visibility after a website rebuild by another agency. We rebuilt its digital foundation.'],
+     [('Website rebuild:', "Owner interviews, trust-building content, and service pages for bathroom, kitchen, and basement remodeling."),
+      ('Local SEO:', 'Google Business Profile work and location content for Chardon, Mentor, Painesville, and nearby areas.'),
+      ('Pricing guidance:', 'Project price guidelines that build trust and help qualify leads.'),
+      ('Portfolio and forms:', 'Before and after project photos and custom lead capture forms.')],
+     a('/case-studies/janecek-construction-remodeling-case-study/', 'Read the Janecek Construction case study')),
+    ('outcomes', 'What results can remodeling marketing bring?',
+     'These are Janecek Construction results within 8 weeks of launch. Every market is different, so they are not a promise for yours.',
+     [('Organic lead flow', '300% increase'),
+      ('Top-3 map pack rankings', '130 high-value keywords'),
+      ('Marketing return on investment', '875%'),
+      ('Near me searches', '#1 for bathroom, kitchen, and home remodeling')]),
+    ('text', 'How can a remodeling website bring better leads?',
+     ['Homeowners compare remodelers for a while before they reach out. Your website should answer their questions and show your work, so the people who contact you already fit.'],
+     [('Show finished projects.', 'Before and after photos of your own work.'),
+      ('Give price guidance.', 'Ranges for common projects help filter out poor fits.'),
+      ('One page per service.', 'Kitchens, bathrooms, basements, and additions each get their own.'),
+      ('Keep forms short.', 'Ask for what you need to call back, and no more.')], None),
+    ('text', 'Why does reputation management matter for remodelers?',
+     ['A remodel puts your crew inside someone\'s home for days or weeks, so homeowners read reviews closely. Recent, genuine reviews and quick replies build trust before the first visit.',
+      'Our system sends a review request by text and email after each completed project. We watch reviews across platforms and reply to them. We never gate reviews or ask only happy customers to leave one.'],
+     [], a(*REP)),
+    ('pricing', 'How much does marketing cost for a remodeling company?',
+     'Marketing for a remodeling company starts at $350/month with our Local SEO + Google Business Profile plan. Full growth programs that add a custom website, SEO, reviews, Local Services Ads, and paid ads start at $2,500/month.'),
+  ],
+  faq_h2='Frequently asked questions about remodeling marketing',
+  faq=[
+    ('How much does remodeling SEO cost?', 'Remodeling SEO starts at $350/month with our Local SEO + Google Business Profile plan. Growth programs with a custom website, SEO, reviews, and ads start at $2,500/month. Every plan is month-to-month.'),
+    ('How long does SEO take for a remodeling company?', 'It varies. Janecek Construction saw results within 8 weeks, but it had 30 years of work behind it. Timing depends on your market, your competition, and your Google Business Profile.'),
+    ('Should a remodeler show prices on the website?', 'Price ranges help. They build trust and filter out inquiries that do not fit your projects.'),
+    ('Do you guarantee first-page rankings for remodelers?', "No. No ethical agency can guarantee specific rankings, because Google's algorithm is outside anyone's control. We focus on steady work and clear monthly reporting."),
+    ('Do I own my remodeling website?', 'Yes. You get full ownership of your website and hosting.'),
+    ('Do you work with only one remodeler per area?', 'Yes. We accept one home service company per industry per service area, so we never market a direct competitor in your market.'),
+  ],
+  cta_h2='Ready to get more remodeling projects?',
+  cta='Book a discovery call and we will look at your market, your competition, and what is realistic for your remodeling company.',
+)
+
 # Only what the program stylesheet lacks
 STYLE = '''<style>
 .tp-hero{grid-template-columns:1.05fr .95fr}
@@ -216,6 +330,10 @@ def build(g):
             rows = [(a(CASES[k][0], CASES[k][1]), CASES[k][2], r) for k, r in s[3]]
             inner = (head(title, s[2]) + '\n' + table(('Client', 'Trade', 'Result'), rows) +
                      '\n  <p class="tp-after">' + a('/case-studies/', 'See all home service marketing case studies') + '</p>')
+        elif kind == 'compare':
+            inner = head(title, s[2]) + '\n' + table(('Metric', 'Before', 'After'), s[3])
+        elif kind == 'outcomes':
+            inner = head(title, s[2]) + '\n' + table(('Measure', 'Result'), s[3])
         else:
             inner = (head(title, s[2]) + '\n' + table(('Plan', 'Price', 'What it covers'), PLANS) +
                      f'\n  <p class="pp-compare-note">{BILLING}</p>\n  <p class="tp-after">' +
@@ -241,7 +359,7 @@ def build(g):
     start = f'<a class="btn-cta" href="/schedule/">Book a Discovery Call {ARROW}</a>'
     tel = '<a href="tel:8336951214">833-695-1214</a>'
 
-    for d in (PLUMBERS, ELECTRICIANS):
+    for d in (PLUMBERS, ELECTRICIANS, ROOFING, REMODELING):
         url = f'{ORIGIN}/who-we-serve/{d["slug"]}/'
         t, desc = html.escape(d['title'], quote=True), html.escape(d['desc'], quote=True)
         src, w, h, alt = d['image']

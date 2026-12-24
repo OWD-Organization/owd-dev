@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* Analytics, ported from the live WordPress header: Google Ads (gtag),
+   Meta Pixel, Microsoft Clarity. All three no-op on any *.vercel.app host, so
+   they stay inert on this preview and start firing on their own the day
+   outworkemdigital.com points here -- same host-gate pattern as the
+   X-Robots-Tag rule in vercel.json, applied client-side since script
+   injection can't be conditioned from a static header.
+   Two Microsoft Clarity project IDs are live on the WordPress site at once
+   (xjsg05olmf, installed via the official WP plugin with ?ref=wordpress, and
+   o4sjkr258p, a second snippet pasted directly with no such marker). Only the
+   plugin-installed one is carried over here; the other looks like leftover
+   code from an earlier install that nobody removed. Worth confirming in the
+   Clarity dashboard which project is actually receiving traffic, and cleaning
+   up the WordPress header once that is settled. */
+/* Cookie consent (see /js/cookie-consent.js): a visitor who declined keeps
+   Google Ads and the Meta Pixel off, and Clarity runs without cookies. */
+(function(){
+  var cc; try { cc = sessionStorage.getItem('owd-cookie-consent'); } catch (e) {}
+  if (cc === 'denied') {
+    window.__owdNoTrack = true;
+    if (window.clarity) {
+      clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+      clarity('consent', false);
+    }
+  }
+})();
+/* Trackers wait for the visitor's first interaction (or 10 s after load):
+   scripts queued on window.__owdLater run then. Their queues (dataLayer, fbq,
+   clarity) exist from the start, so the page view is still recorded. */
+(function(){
+  var done = false, ev = ['scroll','mousemove','touchstart','pointerdown','keydown','click'];
+  function fire(){
+    if (done) return; done = true;
+    ev.forEach(function(e){ removeEventListener(e, fire, true); });
+    removeEventListener('mousemove', moved, true);
+    var q = window.__owdLater || [];
+    window.__owdLater = { push: function(f){ try { f(); } catch (e) {} } };
+    q.forEach(function(f){ try { f(); } catch (e) {} });
+  }
+  ev.forEach(function(e){ addEventListener(e, e === 'mousemove' ? moved : fire, { passive: true, capture: true }); });
+  // A mousemove also fires when the page lays out under a still cursor; only
+  // count the pointer actually travelling.
+  var mx = null, my = null;
+  function moved(e){
+    if (mx === null) { mx = e.clientX; my = e.clientY; return; }
+    if (Math.abs(e.clientX - mx) + Math.abs(e.clientY - my) > 4) { removeEventListener('mousemove', moved, true); fire(); }
+  }
+  function later(){ setTimeout(fire, 10000); }
+  if (document.readyState === 'complete') later(); else addEventListener('load', later);
+})();
+(function(){
+  if (/(^|\.)vercel\.app$/.test(location.hostname) || window.__owdNoTrack) return;
+
+  // Tracker scripts download on the first interaction (see above); the
+  // queues below are ready right away, so the page view is still recorded.
+
+  // Google Ads (gtag.js) -- AW-16636468173
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'AW-16636468173');
+
+  // Meta Pixel -- 908509337671469
+  !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
+  fbq('init', '908509337671469');
+  fbq('track', 'PageView');
+
+  // Microsoft Clarity -- xjsg05olmf (the WordPress-plugin install)
+  window.clarity = window.clarity || function(){ (clarity.q = clarity.q || []).push(arguments); };
+
+  function add(src){ var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
+  function go(){
+    add('https://www.googletagmanager.com/gtag/js?id=AW-16636468173');
+    add('https://connect.facebook.net/en_US/fbevents.js');
+    add('https://www.clarity.ms/tag/xjsg05olmf');
+  }
+  (window.__owdLater = window.__owdLater || []).push(go);
+})();
+</script>
+<title>SEO and Marketing for Roofers | Outwork'em Digital</title>
+<meta name="description" content="SEO and marketing for roofing companies. See how a Cave Creek roofer went from 10-12 monthly calls to 43 with no paid ads. Book a call.">
+<link rel="canonical" href="https://www.outworkemdigital.com/who-we-serve/roofing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Outwork&#39;em Digital">
+<meta property="og:url" content="https://www.outworkemdigital.com/who-we-serve/roofing/">
+<meta property="og:title" content="SEO and Marketing for Roofers | Outwork&#x27;em Digital">
+<meta property="og:description" content="SEO and marketing for roofing companies. See how a Cave Creek roofer went from 10-12 monthly calls to 43 with no paid ads. Book a call.">
+<meta property="og:image" content="https://www.outworkemdigital.com/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SEO and Marketing for Roofers | Outwork&#x27;em Digital">
+<meta name="twitter:description" content="SEO and marketing for roofing companies. See how a Cave Creek roofer went from 10-12 monthly calls to 43 with no paid ads. Book a call.">
+<meta name="twitter:image" content="https://www.outworkemdigital.com/img/og-default.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="/fonts/poppins-700-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-600-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/lora-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.32e2293067.css">
+<style id="icons-css">.material-symbols-outlined{width:1em;overflow:hidden}html.icons-wait .material-symbols-outlined{visibility:hidden}</style>
+<script>/* Icon font loads without blocking the first paint; icons stay hidden (their space kept) until it arrives, 3 s at most. icons-wait */
+(function(){var h=document.documentElement;h.classList.add('icons-wait');function done(){h.classList.remove('icons-wait')}setTimeout(done,3000);window.__owdIcons=function(){if(document.fonts&&document.fonts.load){document.fonts.load('24px "Material Symbols Outlined"').then(done,done)}else done()}})();</script>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=ads_click,all_inclusive,arrow_back,arrow_downward,arrow_forward,arrow_outward,auto_awesome,auto_stories,autorenew,bar_chart,block,bolt,build,calendar_month,call,campaign,cancel,card_giftcard,check,check_circle,chevron_left,chevron_right,close,cloud_upload,construction,content_copy,dark_mode,dashboard,diversity_3,dns,domain_disabled,edit_note,emergency,emoji_events,event_available,expand_more,fact_check,filter_alt,find_in_page,folder,foundation,gavel,grid_view,group,groups,handshake,handyman,home_repair_service,home_work,hvac,image,info,insights,light_mode,link,link_off,local_shipping,location_off,location_on,lock,mail,manage_accounts,map,menu_book,mic,military_tech,money_off,monitor_heart,monitoring,movie_edit,newspaper,no_accounts,phone_disabled,photo_camera,pin_drop,play_arrow,play_circle,pool,rate_review,reply,reviews,rocket_launch,roofing,savings,search,search_off,sell,send,share,shield,smart_toy,star_rate,storefront,sync_alt,sync_problem,target,task_alt,thunderstorm,travel_explore,trending_down,trending_up,tune,verified,verified_user,vertical_align_top,video_library,videocam,visibility,visibility_off,web,web_asset,web_asset_off,window,workspace_premium,zoom_in" onload="this.onload=null;this.rel='stylesheet';__owdIcons()">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=ads_click,all_inclusive,arrow_back,arrow_downward,arrow_forward,arrow_outward,auto_awesome,auto_stories,autorenew,bar_chart,block,bolt,build,calendar_month,call,campaign,cancel,card_giftcard,check,check_circle,chevron_left,chevron_right,close,cloud_upload,construction,content_copy,dark_mode,dashboard,diversity_3,dns,domain_disabled,edit_note,emergency,emoji_events,event_available,expand_more,fact_check,filter_alt,find_in_page,folder,foundation,gavel,grid_view,group,groups,handshake,handyman,home_repair_service,home_work,hvac,image,info,insights,light_mode,link,link_off,local_shipping,location_off,location_on,lock,mail,manage_accounts,map,menu_book,mic,military_tech,money_off,monitor_heart,monitoring,movie_edit,newspaper,no_accounts,phone_disabled,photo_camera,pin_drop,play_arrow,play_circle,pool,rate_review,reply,reviews,rocket_launch,roofing,savings,search,search_off,sell,send,share,shield,smart_toy,star_rate,storefront,sync_alt,sync_problem,target,task_alt,thunderstorm,travel_explore,trending_down,trending_up,tune,verified,verified_user,vertical_align_top,video_library,videocam,visibility,visibility_off,web,web_asset,web_asset_off,window,workspace_premium,zoom_in"></noscript>
+<link rel="stylesheet" href="/css/service.afac007f00.css">
+<link rel="stylesheet" href="/css/program.98f71ded88.css">
+<style>
+.tp-hero{grid-template-columns:1.05fr .95fr}
+.tp-img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);display:block}
+@media(max-width:1000px){.tp-hero{grid-template-columns:1fr}.tp-img{aspect-ratio:4/3}}
+.tp-narrow{max-width:860px;margin-inline:auto}
+.tp-narrow .pp-prose{margin:0 0 16px}
+.tp-narrow .pp-list{margin:22px 0}
+.tp-narrow a,.tp-table a{color:var(--orange-text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tp-table{min-width:620px}
+.tp-table th,.tp-table td{text-align:left}
+.tp-table tbody th{position:static;width:30%}
+.tp-after{text-align:center;margin-top:20px}
+.pp-pre{display:block;font-family:var(--head);font-size:13px;color:var(--muted);text-align:center;margin-top:18px}
+.tp-after a,.pp-pre a{color:var(--orange-text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+</style>
+<script>
+/* Dark is the default, set on <html> in the markup. Only a saved light
+   preference overrides it, and that has to land before the first paint or a
+   light-theme visitor sees a dark flash on every page load.
+   The key is versioned: anyone who toggled to light while light was the
+   default still has that stored, and would never see the new default. */
+try{if(localStorage.getItem('owd-theme-v2')==='light')
+  document.documentElement.setAttribute('data-theme','light')}catch(e){}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://www.outworkemdigital.com/who-we-serve/roofing/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.outworkemdigital.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Who We Serve",
+     "item": "https://www.outworkemdigital.com/who-we-serve/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Roofing",
+     "item": "https://www.outworkemdigital.com/who-we-serve/roofing/"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://www.outworkemdigital.com/who-we-serve/roofing/#webpage",
+   "url": "https://www.outworkemdigital.com/who-we-serve/roofing/",
+   "name": "SEO and Marketing for Roofers | Outwork'em Digital",
+   "description": "SEO and marketing for roofing companies. See how a Cave Creek roofer went from 10-12 monthly calls to 43 with no paid ads. Book a call.",
+   "isPartOf": {
+    "@id": "https://www.outworkemdigital.com/#website"
+   },
+   "publisher": {
+    "@id": "https://www.outworkemdigital.com/#organization"
+   },
+   "breadcrumb": {
+    "@id": "https://www.outworkemdigital.com/who-we-serve/roofing/#breadcrumb"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://www.outworkemdigital.com/who-we-serve/roofing/#service",
+   "name": "SEO and Marketing for Roofers",
+   "serviceType": "Roofing company digital marketing",
+   "url": "https://www.outworkemdigital.com/who-we-serve/roofing/",
+   "audience": {
+    "@type": "BusinessAudience",
+    "name": "Roofing companies"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "United States"
+   },
+   "provider": {
+    "@id": "https://www.outworkemdigital.com/#organization"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.outworkemdigital.com/who-we-serve/roofing/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much does roofing SEO cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Roofing SEO starts at $350/month with our Local SEO + Google Business Profile plan. Growth programs with a custom website, SEO, reviews, and ads start at $2,500/month. Every plan is month-to-month."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does SEO take for a roofing company?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SEO takes longer than paid ads, which can bring leads sooner. SEO builds over time, and timing depends on your market, your competition, and your Google Business Profile."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a roofing company get leads without paid ads?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can. Desert State Roofing reached 43 monthly phone calls from organic work alone. How far that goes depends on your market and competition."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you guarantee first-page rankings for roofers?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. No ethical agency can guarantee specific rankings, because Google's algorithm is outside anyone's control. We focus on steady work and clear monthly reporting."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I own my roofing website?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. You get full ownership of your website and hosting."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you work with only one roofer per area?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. We accept one home service company per industry per service area, so we never market a direct competitor in your market."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/css/nav-hover.css">
+<script defer src="/js/nav-hover.js"></script>
+</head>
+<body>
+<!-- Generated by _src/program-pages/build.py (trades.py). Edit the source, then rebuild. -->
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">
+      <img loading="eager" class="logo-light" src="/img/outworkem-digital-logo-light-bg.webp" width="650" height="112" alt="Outwork'em Digital">
+      <img loading="eager" class="logo-dark"  src="/img/outworkem-digital-logo-dark-bg.webp" width="650" height="112"  alt="Outwork'em Digital">
+    </a>
+    <nav class="nav-links">
+      <a href="/marketing-programs/">Pricing</a>
+      <div class="nav-item">
+        <a role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">Case studies <span class="caret">+</span></a>
+        <div class="nav-drop nav-drop--cases">
+          <a href="/case-studies/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="trending_up"></span></span>
+            <span class="drop-text"><span class="drop-name">All Case Studies</span><span class="drop-headline">Every build, with the numbers side by side</span></span>
+          </a>
+          <a href="/case-studies/comfort-one-air-conditioning-case-study/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="hvac"></span></span>
+            <span class="drop-text"><span class="drop-name">HVAC Contractor Case Study</span><span class="drop-headline">Comfort One Air Conditioning &middot; Scottsdale, AZ</span></span>
+          </a>
+          <a href="/case-studies/janecek-construction-remodeling-case-study/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="handyman"></span></span>
+            <span class="drop-text"><span class="drop-name">Remodeling Services Case Study</span><span class="drop-headline">Janecek Construction &middot; Northeast Ohio</span></span>
+          </a>
+          <a href="/case-studies/pool-boys-case-study/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="pool"></span></span>
+            <span class="drop-text"><span class="drop-name">Pool Service Case Study</span><span class="drop-headline">The Pool Boys &middot; League City, TX</span></span>
+          </a>
+          <a href="/case-studies/desert-state-roofing-case-study/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="roofing"></span></span>
+            <span class="drop-text"><span class="drop-name">Roofing Services Case Study</span><span class="drop-headline">Desert State Roofing &middot; Cave Creek, AZ</span></span>
+          </a>
+          <a href="/case-studies/integrity-exterior-solutions-case-study/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="window"></span></span>
+            <span class="drop-text"><span class="drop-name">Windows & Exteriors Case Study</span><span class="drop-headline">Exterior Contractor &middot; Lincoln, NE</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">Services <span class="caret">+</span></a>
+        <div class="nav-drop">
+          <a href="/marketing-services/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="grid_view"></span></span>
+            <span class="drop-text"><span class="drop-name">All Services</span><span class="drop-headline">The full list, and what comes with every one</span></span>
+          </a>
+          <a href="/grok-bot/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="smart_toy"></span></span>
+            <span class="drop-text"><span class="drop-name">Grok Bot Install</span><span class="drop-headline">AI office assistant for home service businesses</span></span>
+          </a>
+          <a href="/marketing-services/media-content-production/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="videocam"></span></span>
+            <span class="drop-text"><span class="drop-name">Media &amp; Content</span><span class="drop-headline">Video content that generates real leads</span></span>
+          </a>
+          <a href="/marketing-services/web-hosting-services/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="dns"></span></span>
+            <span class="drop-text"><span class="drop-name">Web Hosting</span><span class="drop-headline">Fast, secure hosting for contractor sites</span></span>
+          </a>
+          <a href="/marketing-services/client-gifting-direct-mail/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="card_giftcard"></span></span>
+            <span class="drop-text"><span class="drop-name">Client Gifting</span><span class="drop-headline">Automated gifts that drive referrals</span></span>
+          </a>
+          <a href="/marketing-services/website-design-services/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="web"></span></span>
+            <span class="drop-text"><span class="drop-name">Website Design</span><span class="drop-headline">Sites built to rank and convert</span></span>
+          </a>
+          <a href="/marketing-services/organic-seo-services/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="search"></span></span>
+            <span class="drop-text"><span class="drop-name">Organic SEO</span><span class="drop-headline">Rank higher, generate consistent leads</span></span>
+          </a>
+          <a href="/marketing-programs/local-seo/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="pin_drop"></span></span>
+            <span class="drop-text"><span class="drop-name">Local SEO</span><span class="drop-headline">Dominate the Google Map Pack</span></span>
+          </a>
+          <a href="/chatgpt-business-listing/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="auto_awesome"></span></span>
+            <span class="drop-text"><span class="drop-name">ChatGPT Listing</span><span class="drop-headline">Set up your profile in ChatGPT</span></span>
+          </a>
+          <a href="/marketing-services/ppc-advertising-services/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="ads_click"></span></span>
+            <span class="drop-text"><span class="drop-name">Pay-Per-Click Ads</span><span class="drop-headline">Get your phone ringing today</span></span>
+          </a>
+          <a href="/marketing-services/local-services-ads/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="storefront"></span></span>
+            <span class="drop-text"><span class="drop-name">Local Services Ads</span><span class="drop-headline">Google Guaranteed leads at the top</span></span>
+          </a>
+          <a href="/marketing-services/reputation-management-services/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="star_rate"></span></span>
+            <span class="drop-text"><span class="drop-name">Reputation Mgmt</span><span class="drop-headline">Turn every job into 5-star reviews</span></span>
+          </a>
+          <a href="/podcast/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="mic"></span></span>
+            <span class="drop-text"><span class="drop-name">Podcast</span><span class="drop-headline">Share your story, build authority</span></span>
+          </a>
+        </div>
+      </div>
+      <a href="/our-work/">Our work</a>
+      <a href="/who-we-serve/">Who we serve</a>
+      <div class="nav-item">
+        <a role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">About us <span class="caret">+</span></a>
+        <div class="nav-drop nav-drop--about">
+          <a href="/about-us/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="info"></span></span>
+            <span class="drop-text"><span class="drop-name">About Outwork'em</span><span class="drop-headline">Who we are and how we work</span></span>
+          </a>
+          <a href="/about-us/meet-the-team/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="diversity_3"></span></span>
+            <span class="drop-text"><span class="drop-name">Meet the Team</span><span class="drop-headline">The people behind your marketing</span></span>
+          </a>
+          <a href="/about-us/news/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="newspaper"></span></span>
+            <span class="drop-text"><span class="drop-name">News</span><span class="drop-headline">Launches, partnerships and awards</span></span>
+          </a>
+          <a href="/home-service-marketing-academy/">
+            <span class="drop-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true" data-icon="menu_book"></span></span>
+            <span class="drop-text"><span class="drop-name">Blog</span><span class="drop-headline">Playbooks for HVAC and home service marketing</span></span>
+          </a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="material-symbols-outlined t-light" aria-hidden="true" data-icon="dark_mode"></span>
+        <span class="material-symbols-outlined t-dark" aria-hidden="true" data-icon="light_mode"></span>
+      </button>
+      <a class="nav-phone" href="tel:8336951214"><span class="material-symbols-outlined" aria-hidden="true" data-icon="call"></span>833-695-1214</a> <a class="btn btn-solid" href="/schedule/">Let's Talk</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-cta-bar">
+  <a class="mcb-call" href="tel:8336951214"><span class="material-symbols-outlined" aria-hidden="true" data-icon="call"></span>Call</a>
+  <a class="mcb-book" href="/schedule/"><span class="material-symbols-outlined" aria-hidden="true" data-icon="calendar_month"></span>Book Now</a>
+</div>
+
+<!-- ============ MOBILE NAV ============ -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mob-overlay" id="mobOverlay"></div>
+  <div class="mob-panel">
+    <div class="mob-head">
+      <a href="/">
+        <img loading="eager" class="logo-light" src="/img/outworkem-digital-logo-light-bg.webp" width="650" height="112" alt="Outwork'em Digital">
+        <img loading="eager" class="logo-dark"  src="/img/outworkem-digital-logo-dark-bg.webp" width="650" height="112"  alt="Outwork'em Digital">
+      </a>
+      <button class="mob-close" id="mobClose" aria-label="Close">
+        <span class="material-symbols-outlined" aria-hidden="true" data-icon="close"></span>
+      </button>
+    </div>
+    <div class="mob-links">
+      <a class="mob-link" href="/marketing-programs/">Pricing</a>
+      <div>
+        <div class="mob-link mob-cs-toggle" id="mobCsToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="mobCsSub">Case Studies <span class="material-symbols-outlined mob-arr" aria-hidden="true" data-icon="expand_more"></span></div>
+        <div class="mob-sub" id="mobCsSub">
+          <a href="/case-studies/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="trending_up"></span>All Case Studies</a>
+          <a href="/case-studies/comfort-one-air-conditioning-case-study/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="hvac"></span>HVAC Contractor Case Study</a>
+          <a href="/case-studies/janecek-construction-remodeling-case-study/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="handyman"></span>Remodeling Services Case Study</a>
+          <a href="/case-studies/pool-boys-case-study/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="pool"></span>Pool Service Case Study</a>
+          <a href="/case-studies/desert-state-roofing-case-study/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="roofing"></span>Roofing Services Case Study</a>
+          <a href="/case-studies/integrity-exterior-solutions-case-study/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="window"></span>Windows & Exteriors Case Study</a>
+        </div>
+      </div>
+      <div>
+        <div class="mob-link mob-svc-toggle" id="mobSvcToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="mobSub">Services <span class="material-symbols-outlined mob-arr" aria-hidden="true" data-icon="expand_more"></span></div>
+        <div class="mob-sub" id="mobSub">
+          <a href="/marketing-services/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="grid_view"></span>All Services</a>
+          <a href="/grok-bot/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="smart_toy"></span>Grok Bot Install</a>
+          <a href="/marketing-services/media-content-production/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="videocam"></span>Media &amp; Content</a>
+          <a href="/marketing-services/web-hosting-services/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="dns"></span>Web Hosting</a>
+          <a href="/marketing-services/client-gifting-direct-mail/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="card_giftcard"></span>Client Gifting</a>
+          <a href="/marketing-services/website-design-services/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="web"></span>Website Design</a>
+          <a href="/marketing-services/organic-seo-services/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="search"></span>Organic SEO</a>
+          <a href="/marketing-programs/local-seo/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="pin_drop"></span>Local SEO</a>
+          <a href="/chatgpt-business-listing/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="auto_awesome"></span>ChatGPT Listing</a>
+          <a href="/marketing-services/ppc-advertising-services/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="ads_click"></span>Pay-Per-Click Ads</a>
+          <a href="/marketing-services/local-services-ads/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="storefront"></span>Local Services Ads</a>
+          <a href="/marketing-services/reputation-management-services/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="star_rate"></span>Reputation Mgmt</a>
+          <a href="/podcast/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="mic"></span>Podcast</a>
+        </div>
+      </div>
+      <a class="mob-link" href="/our-work/">Our Work</a>
+      <a class="mob-link" href="/who-we-serve/">Who We Serve</a>
+      <div>
+        <div class="mob-link mob-ab-toggle" id="mobAbToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="mobAbSub">About Us <span class="material-symbols-outlined mob-arr" aria-hidden="true" data-icon="expand_more"></span></div>
+        <div class="mob-sub" id="mobAbSub">
+          <a href="/about-us/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="info"></span>About Outwork'em</a>
+          <a href="/about-us/meet-the-team/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="diversity_3"></span>Meet the Team</a>
+          <a href="/about-us/news/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="newspaper"></span>News</a>
+          <a href="/home-service-marketing-academy/"><span class="drop-icon material-symbols-outlined" aria-hidden="true" data-icon="menu_book"></span>Blog</a>
+        </div>
+      </div>
+    </div>
+    <div class="mob-footer">
+      <a class="btn-cta" href="/schedule/">Let's Talk <span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true" data-icon="arrow_forward"></span></a>
+      <div class="mob-theme-row">
+        <span>Dark Mode</span>
+        <button class="theme-toggle" id="themeToggleMob" aria-label="Toggle theme">
+          <span class="material-symbols-outlined t-light" aria-hidden="true" data-icon="dark_mode"></span>
+          <span class="material-symbols-outlined t-dark" aria-hidden="true" data-icon="light_mode"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<main id="main">
+
+<section class="pp-hero wrap">
+  <nav class="pp-crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="/">Home</a></li><li><a href="/who-we-serve/">Who We Serve</a></li><li><span aria-current="page">Roofing</span></li>
+  </ol></nav>
+  <div class="pp-hero-grid tp-hero">
+    <div>
+      <div class="svc-chip"><span class="material-symbols-outlined" aria-hidden="true" data-icon="rocket_launch"></span>Roofing Contractors</div>
+      <h1>SEO and Marketing for Roofers</h1>
+      <p class="pp-summary">Outwork'em Digital builds SEO and marketing for roofing companies that want more calls than referrals alone bring in. We handle your Google Business Profile, your website, reviews, and ads, and we track the calls that come from them.</p>
+      <div class="pp-actions">
+        <a class="btn-cta" href="/schedule/">Book a Discovery Call <span style="font-size:18px" class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
+        <a class="pp-book" href="tel:8336951214">Or call 833-695-1214</a>
+      </div>
+    </div>
+    <img class="tp-img" src="/img/who-we-serve-roofing.webp" width="1600" height="893" alt="A roofing crew installing shingles on a residential roof" style="object-position:center" fetchpriority="high" decoding="async">
+  </div>
+</section>
+
+<section class="pp-section wrap band">
+  <div class="section-head center">
+    <h2>What does marketing for roofing contractors include?</h2>
+    <p class="lead">It is the work that helps homeowners find your roofing company and call you. At Outwork'em Digital it covers your website, local SEO, Google Business Profile, reviews, Google Local Services Ads, and paid ads.</p>
+  </div>
+  <div class="pp-inc-grid">
+    <article class="pp-inc">
+      <div class="pp-inc-ic"><span class="material-symbols-outlined" aria-hidden="true" data-icon="web"></span></div>
+      <h3>Website design</h3>
+      <p>Service pages for repairs, replacements, and inspections, with a clear phone number on every screen.</p>
+      <a class="pp-inc-more" href="/marketing-services/website-design-services/">See website design services <span class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
+    </article>
+    <article class="pp-inc">
+      <div class="pp-inc-ic"><span class="material-symbols-outlined" aria-hidden="true" data-icon="pin_drop"></span></div>
+      <h3>Local SEO and Google Business Profile</h3>
+      <p>Your profile and site pages set up so you show up when someone nearby searches for a roofer.</p>
+      <a class="pp-inc-more" href="/marketing-programs/local-seo/">See Local SEO for home service companies <span class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
+    </article>
+    <article class="pp-inc">
+      <div class="pp-inc-ic"><span class="material-symbols-outlined" aria-hidden="true" data-icon="search"></span></div>
+      <h3>Organic SEO</h3>
+      <p>Service and area pages written around the roofs you work on and the weather they face.</p>
+      <a class="pp-inc-more" href="/marketing-services/organic-seo-services/">See organic SEO services <span class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
+    </article>
+    <article class="pp-inc">
+      <div class="pp-inc-ic"><span class="material-symbols-outlined" aria-hidden="true" data-icon="star_rate"></span></div>
+      <h3>Reputation management</h3>
+      <p>Review requests after each job and replies to reviews.</p>
+      <a class="pp-inc-more" href="/marketing-services/reputation-management-services/">See reputation management for home services <span class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
+    </article>
+    <article class="pp-inc">
+      <div class="pp-inc-ic"><span class="material-symbols-outlined" aria-hidden="true" data-icon="storefront"></span></div>
+      <h3>Google Local Services Ads</h3>
+      <p>Pay-per-lead ads at the top of Google.</p>
+      <a class="pp-inc-more" href="/marketing-services/local-services-ads/">See Local Services Ads management <span class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
+    </article>
+    <article class="pp-inc">
+      <div class="pp-inc-ic"><span class="material-symbols-outlined" aria-hidden="true" data-icon="ads_click"></span></div>
+      <h3>PPC advertising</h3>
+      <p>Google, Meta, or ChatGPT ads for the jobs you want more of.</p>
+      <a class="pp-inc-more" href="/marketing-services/ppc-advertising-services/">See PPC advertising services <span class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
+    </article>
+  </div>
+</section>
+
+<section class="pp-section wrap">
+  <div class="section-head center">
+    <h2>How did a Cave Creek roofer grow without paid ads?</h2>
+  </div>
+  <div class="tp-narrow"><p class="pp-prose">Desert State Roofing had served the Phoenix Valley since 2016, but very few people found it on Google and some of its service pages were not indexed. We built an organic program around the areas and customers it wanted.</p><ul class="pp-list"><li><span class="material-symbols-outlined" aria-hidden="true" data-icon="check_circle"></span><span><strong>Indexing fixes:</strong> We found the service pages Google was skipping, cleared duplicate URLs, and resubmitted the priority pages.</span></li><li><span class="material-symbols-outlined" aria-hidden="true" data-icon="check_circle"></span><span><strong>Service page rewrites:</strong> Copy built around its seven service area cities and Arizona triggers such as monsoon season, heat, and UV exposure.</span></li><li><span class="material-symbols-outlined" aria-hidden="true" data-icon="check_circle"></span><span><strong>Google Business Profile:</strong> A consistent posting calendar and updated services, categories, and Q&A.</span></li><li><span class="material-symbols-outlined" aria-hidden="true" data-icon="check_circle"></span><span><strong>Internal linking:</strong> Links from blog posts and area pages to the main services.</span></li></ul><p class="pp-prose"><a href="/case-studies/desert-state-roofing-case-study/">Read the Desert State Roofing case study</a></p></div>
+</section>
+
+<section class="pp-section wrap band">
+  <div class="section-head center">
+    <h2>What results can a roofing SEO program bring?</h2>
+    <p class="lead">These are the Desert State Roofing results from July 2025 to June 2026. Every market is different, so they are not a promise for yours.</p>
+  </div>
+  <p class="pp-compare-hint">Swipe sideways to see the whole table.</p>
+  <div class="pp-compare-scroll tp-narrow" role="region" aria-label="Metric table" tabindex="0">
+    <table class="pp-compare tp-table">
+      <thead><tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+      <tbody>
+<tr><th scope="row">Monthly phone calls (online)</th><td>10-12</td><td>43</td></tr>
+<tr><th scope="row">Google search impressions (12 months)</th><td>47.9K</td><td>168K</td></tr>
+<tr><th scope="row">Website clicks from the profile</th><td>17</td><td>150+</td></tr>
+<tr><th scope="row">Organic clicks to the site (12 months)</th><td>About 125</td><td>350</td></tr>
+<tr><th scope="row">Average search position</th><td>35.5</td><td>22.1</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="pp-section wrap">
+  <div class="section-head center">
+    <h2>Why does reputation management matter for roofers?</h2>
+  </div>
+  <div class="tp-narrow"><p class="pp-prose">A roof is a large purchase, so homeowners read reviews before they call. Recent, genuine reviews and quick replies make your company look like the safe choice.</p><p class="pp-prose">Our system sends a review request by text and email after each completed job. We watch reviews across platforms and reply to them. We never gate reviews or ask only happy customers to leave one.</p><p class="pp-prose"><a href="/marketing-services/reputation-management-services/">Reputation management for home service companies</a></p></div>
+</section>
+
+<section class="pp-section wrap band">
+  <div class="section-head center">
+    <h2>How can a roofing company answer leads faster?</h2>
+  </div>
+  <div class="tp-narrow"><p class="pp-prose">After a storm many homeowners call more than one roofer. Automatic replies, call routing, and after-hours coverage keep a missed call from becoming a competitor's job. Our growth programs include a speed-to-lead system.</p><p class="pp-prose"><a href="/hvac-marketing/triple-your-lead-conversion-rates-5-step-speed-to-lead-system/">5-step speed-to-lead system</a></p></div>
+</section>
+
+<section class="pp-section wrap">
+  <div class="section-head center">
+    <h2>How much does SEO cost for a roofing company?</h2>
+    <p class="lead">SEO for a roofing company starts at $350/month with our Local SEO + Google Business Profile plan. Full growth programs that add a custom website, SEO, reviews, Local Services Ads, and paid ads start at $2,500/month.</p>
+  </div>
+  <p class="pp-compare-hint">Swipe sideways to see the whole table.</p>
+  <div class="pp-compare-scroll tp-narrow" role="region" aria-label="Plan table" tabindex="0">
+    <table class="pp-compare tp-table">
+      <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">What it covers</th></tr></thead>
+      <tbody>
+<tr><th scope="row">Local SEO + Google Business Profile</th><td>From $350/month</td><td>Google Business Profile management, light website review, light website updates</td></tr>
+<tr><th scope="row">Spark Growth</th><td>$2,500/month</td><td>Custom website design, SEO, reputation management, Local Services Ads, 1 ad channel</td></tr>
+<tr><th scope="row">Expand Growth</th><td>$3,500/month</td><td>Everything in Spark, with 2 ad channels</td></tr>
+<tr><th scope="row">Conquer Growth</th><td>$4,500+/month</td><td>Everything in Spark, with all 3 ad channels</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="pp-compare-note">Every plan is month-to-month, and you can cancel with 30 days' written notice. Pay the year up front to save 10%.</p>
+  <p class="tp-after"><a href="/marketing-programs/">See all programs and pricing</a></p>
+</section>
+
+<section class="faq-section wrap band" aria-labelledby="faq-h">
+  <div class="section-head center">
+    <h2 id="faq-h">Frequently asked questions about roofing marketing</h2>
+  </div>
+  <div class="accordion">
+    <div class="acc-item">
+      <button class="acc-trigger" aria-expanded="false" aria-controls="faq-1" id="faq-q1">
+        <span class="acc-n">01</span>
+        <span class="acc-head">How much does roofing SEO cost?</span>
+        <span class="material-symbols-outlined acc-icon" aria-hidden="true" data-icon="expand_more"></span>
+      </button>
+      <div class="acc-body" id="faq-1" role="region" aria-labelledby="faq-q1"><div class="acc-inner"><p>Roofing SEO starts at $350/month with our Local SEO + Google Business Profile plan. Growth programs with a custom website, SEO, reviews, and ads start at $2,500/month. Every plan is month-to-month.</p></div></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger" aria-expanded="false" aria-controls="faq-2" id="faq-q2">
+        <span class="acc-n">02</span>
+        <span class="acc-head">How long does SEO take for a roofing company?</span>
+        <span class="material-symbols-outlined acc-icon" aria-hidden="true" data-icon="expand_more"></span>
+      </button>
+      <div class="acc-body" id="faq-2" role="region" aria-labelledby="faq-q2"><div class="acc-inner"><p>SEO takes longer than paid ads, which can bring leads sooner. SEO builds over time, and timing depends on your market, your competition, and your Google Business Profile.</p></div></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger" aria-expanded="false" aria-controls="faq-3" id="faq-q3">
+        <span class="acc-n">03</span>
+        <span class="acc-head">Can a roofing company get leads without paid ads?</span>
+        <span class="material-symbols-outlined acc-icon" aria-hidden="true" data-icon="expand_more"></span>
+      </button>
+      <div class="acc-body" id="faq-3" role="region" aria-labelledby="faq-q3"><div class="acc-inner"><p>It can. Desert State Roofing reached 43 monthly phone calls from organic work alone. How far that goes depends on your market and competition.</p></div></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger" aria-expanded="false" aria-controls="faq-4" id="faq-q4">
+        <span class="acc-n">04</span>
+        <span class="acc-head">Do you guarantee first-page rankings for roofers?</span>
+        <span class="material-symbols-outlined acc-icon" aria-hidden="true" data-icon="expand_more"></span>
+      </button>
+      <div class="acc-body" id="faq-4" role="region" aria-labelledby="faq-q4"><div class="acc-inner"><p>No. No ethical agency can guarantee specific rankings, because Google's algorithm is outside anyone's control. We focus on steady work and clear monthly reporting.</p></div></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger" aria-expanded="false" aria-controls="faq-5" id="faq-q5">
+        <span class="acc-n">05</span>
+        <span class="acc-head">Do I own my roofing website?</span>
+        <span class="material-symbols-outlined acc-icon" aria-hidden="true" data-icon="expand_more"></span>
+      </button>
+      <div class="acc-body" id="faq-5" role="region" aria-labelledby="faq-q5"><div class="acc-inner"><p>Yes. You get full ownership of your website and hosting.</p></div></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger" aria-expanded="false" aria-controls="faq-6" id="faq-q6">
+        <span class="acc-n">06</span>
+        <span class="acc-head">Do you work with only one roofer per area?</span>
+        <span class="material-symbols-outlined acc-icon" aria-hidden="true" data-icon="expand_more"></span>
+      </button>
+      <div class="acc-body" id="faq-6" role="region" aria-labelledby="faq-q6"><div class="acc-inner"><p>Yes. We accept one home service company per industry per service area, so we never market a direct competitor in your market.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta wrap">
+  <div class="cta-band">
+    <h2>Ready to get more roofing calls?</h2>
+    <p>Book a discovery call and we will look at your market, your competition, and what is realistic for your roofing company. Or call <a href="tel:8336951214" style="color:inherit;text-decoration:none">833-695-1214</a>.</p>
+    <div class="pp-cta-actions">
+      <a class="btn-cta" href="/schedule/">Book a Discovery Call <span style="font-size:18px" class="material-symbols-outlined" aria-hidden="true" data-icon="arrow_forward"></span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="f-logo"><img loading="eager" src="/img/outworkem-digital-logo-dark-bg.webp" width="650" height="112" alt="Outwork'em Digital"></div>
+        <div class="f-phone"><a href="tel:8336951214" style="color:inherit;text-decoration:none">833-695-1214</a></div>
+        <a class="f-cta" href="/schedule/">Book Discovery Call</a>
+        <div class="f-socials">
+          <a class="f-social" href="https://www.instagram.com/outworkem.digital/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in new tab)"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:block"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+          <a class="f-social" href="https://www.facebook.com/outworkem.digital" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in new tab)"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:block"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+          <a class="f-social" href="https://www.youtube.com/@outworkem.digital" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in new tab)"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:block"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <div class="f-head">Contact Info</div>
+        <p>2425 E Camelback Road<br>Suite 150,<br>Phoenix, AZ 85016</p>
+        <p>Tel: <a href="tel:8336951214" style="color:inherit;text-decoration:none">833-695-1214</a><br>Email: team@outworkemdigital.com</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="f-col">
+        <div class="f-head">Helpful Links</div>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/marketing-programs/">Programs &amp; Pricing</a></li>
+          <li><a href="/schedule/">Free Consultation</a></li>
+          <li><a href="/home-service-marketing-academy/">Marketing Academy</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <div class="f-head">Our Services</div>
+        <ul class="services-list">
+          <li><a href="/marketing-services/">All Services</a></li>
+          <li><a href="/grok-bot/">Grok Bot Install</a></li>
+          <li><a href="/marketing-services/media-content-production/">Media &amp; Content</a></li>
+          <li><a href="/marketing-services/web-hosting-services/">Web Hosting</a></li>
+          <li><a href="/marketing-services/client-gifting-direct-mail/">Client Gifting</a></li>
+          <li><a href="/marketing-services/website-design-services/">Website Design</a></li>
+          <li><a href="/marketing-services/organic-seo-services/">Organic SEO</a></li>
+          <li><a href="/marketing-programs/local-seo/">Local SEO</a></li>
+          <li><a href="/chatgpt-business-listing/">ChatGPT Listing</a></li>
+          <li><a href="/marketing-services/ppc-advertising-services/">Pay-Per-Click Advertising</a></li>
+          <li><a href="/marketing-services/local-services-ads/">Local Services Ads</a></li>
+          <li><a href="/marketing-services/reputation-management-services/">Reputation Management</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 OUTWORK'EM DIGITAL | All Rights Reserved.</span>
+      <span class="legal">
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms-and-conditions/">Terms &amp; Conditions</a>
+        <a href="/accessibility-statement/">Accessibility Statement</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var html=document.documentElement;
+  /* theme is resolved by the inline script in <head>, before first paint */
+  var btn=document.getElementById('themeToggle');
+  if(btn) btn.addEventListener('click',function(){
+    var isDark=html.getAttribute('data-theme')==='dark';
+    html.classList.add('switching');html.setAttribute('data-theme',isDark?'light':'dark');
+    localStorage.setItem('owd-theme-v2',isDark?'light':'dark');
+    setTimeout(function(){html.classList.remove('switching');},380);
+  });
+  html.classList.add('js');
+  var header=document.querySelector('header');
+  function onScroll(){if(header)header.classList.toggle('scrolled',window.scrollY>24);}
+  onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+  /* mobile nav */
+  var hamburger=document.getElementById('hamburger'),mobileNav=document.getElementById('mobileNav'),
+    mobClose=document.getElementById('mobClose'),mobOverlay=document.getElementById('mobOverlay'),
+    mobSvcToggle=document.getElementById('mobSvcToggle'),mobSub=document.getElementById('mobSub'),
+    themeToggleMob=document.getElementById('themeToggleMob');
+  function openMob(){if(mobileNav)mobileNav.classList.add('open');if(hamburger){hamburger.classList.add('open');hamburger.setAttribute('aria-expanded','true');}document.body.style.overflow='hidden';}
+  function closeMob(){if(mobileNav)mobileNav.classList.remove('open');if(hamburger){hamburger.classList.remove('open');hamburger.setAttribute('aria-expanded','false');}document.body.style.overflow='';}
+  if(hamburger)hamburger.addEventListener('click',openMob);
+  if(mobClose)mobClose.addEventListener('click',closeMob);
+  if(mobOverlay)mobOverlay.addEventListener('click',closeMob);
+  if(mobSvcToggle) mobSvcToggle.addEventListener('click',function(){
+    var open = !mobSvcToggle.classList.contains('open');
+    mobSvcToggle.classList.toggle('open', open);
+    mobSvcToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(mobSub) mobSub.classList.toggle('open', open);
+  });
+  var mobCsToggle=document.getElementById('mobCsToggle');var mobCsSub=document.getElementById('mobCsSub');
+  if(mobCsToggle) mobCsToggle.addEventListener('click',function(){
+    var open = !mobCsToggle.classList.contains('open');
+    mobCsToggle.classList.toggle('open', open);
+    mobCsToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(mobCsSub) mobCsSub.classList.toggle('open', open);
+  });
+  var mobAbToggle=document.getElementById('mobAbToggle');
+  var mobAbSub=document.getElementById('mobAbSub');
+  if(mobAbToggle) mobAbToggle.addEventListener('click',function(){
+    var open = !mobAbToggle.classList.contains('open');
+    mobAbToggle.classList.toggle('open', open);
+    mobAbToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(mobAbSub) mobAbSub.classList.toggle('open', open);
+  });
+  if(themeToggleMob)themeToggleMob.addEventListener('click',function(){
+    var isDark=html.getAttribute('data-theme')==='dark';
+    html.classList.add('switching');html.setAttribute('data-theme',isDark?'light':'dark');
+    localStorage.setItem('owd-theme-v2',isDark?'light':'dark');
+    setTimeout(function(){html.classList.remove('switching');},380);
+  });
+
+  /* nav dropdown */
+  function setDrop(item, open){
+    item.classList.toggle('open', open);
+    var t = item.querySelector(':scope > a') || item.querySelector('a');
+    if(t) t.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  var navItems=[].slice.call(document.querySelectorAll('.nav-item'));
+  navItems.forEach(function(item){
+    var trigger = item.querySelector(':scope > a') || item.querySelector('a');
+    if(!trigger) return;
+    trigger.setAttribute('aria-expanded','false');
+    trigger.setAttribute('aria-haspopup','true');
+    trigger.addEventListener('keydown', function(e){
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); trigger.click(); }
+    });
+    trigger.addEventListener('click', function(e){
+      e.stopPropagation();
+      var isOpen = item.classList.contains('open');
+      navItems.forEach(function(i){ setDrop(i, false); });
+      if(!isOpen) setDrop(item, true);
+    });
+  });
+  document.addEventListener('click', function(){ navItems.forEach(function(i){ setDrop(i, false); }); });
+
+  /* accordion */
+  var accItems=[].slice.call(document.querySelectorAll('.acc-item'));
+  function setAcc(i,open){i.classList.toggle('open',open);var t=i.querySelector('.acc-trigger');if(t)t.setAttribute('aria-expanded',open?'true':'false');}
+  accItems.forEach(function(item){
+    item.querySelector('.acc-trigger').addEventListener('click',function(){
+      var isOpen=item.classList.contains('open');
+      accItems.forEach(function(i){setAcc(i,false);});
+      if(!isOpen)setAcc(item,true);
+    });
+  });
+
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return;
+  var sel=['.section-head','.pp-inc','.pp-annual','.acc-item','.cta-band','.pp-compare-scroll'].join(',');
+  var items=[].slice.call(document.querySelectorAll(sel));
+  items.forEach(function(el){el.classList.add('reveal');});
+  items.forEach(function(el){
+    var sibs=[].slice.call(el.parentElement.children).filter(function(c){return c.classList.contains('reveal');});
+    var i=sibs.indexOf(el);if(i>0)el.style.setProperty('--d',(i*80)+'ms');
+  });
+  [].slice.call(document.querySelectorAll('.reveal')).forEach(function(el){ if(items.indexOf(el)<0) items.push(el); });
+  items.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<window.innerHeight&&r.bottom>0) el.classList.add('in'); });
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.10,rootMargin:'0px 0px -6% 0px'});
+  items.forEach(function(el){ if(!el.classList.contains('in')) io.observe(el); });
+})();
+// Bring the current program's column into view when the compare table scrolls sideways
+(function(){
+  var s=document.querySelector('.pp-compare-scroll'); if(!s) return;
+  var cur=s.querySelector('th.is-current'), first=s.querySelector('thead th');
+  if(cur && first && s.scrollWidth>s.clientWidth+2){
+    s.scrollLeft=Math.max(0,cur.offsetLeft-first.offsetWidth);
+  }
+})();
+</script>
+
+<script defer src="/js/a11y-widget.js"></script>
+<script defer src="/js/cookie-consent.js"></script>
+<script defer src="/js/chatgpt-popup.js"></script>
+<script defer src="/js/nav-a11y.js"></script>
+</body>
+</html>

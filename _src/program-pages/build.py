@@ -5,7 +5,7 @@
 
 Writes:
   marketing-programs/{local-seo,spark,expand,conquer}/index.html
-  who-we-serve/{plumbers,electricians}/index.html   (content in trades.py)
+  who-we-serve/{plumbers,electricians,roofing,remodeling}/index.html   (content in trades.py)
   css/program.<hash>.css   (base.css + program.css, content-hashed like the
                             other shared sheets; old program.*.css removed)
 
