@@ -38,6 +38,7 @@ PLUMBERS = dict(
   h1='SEO and Marketing for Plumbers',
   intro="Outwork'em Digital builds SEO and marketing for plumbing companies that want more calls from Google Maps, local search, and their own website. We handle your Google Business Profile, your website, reviews, and ads, and we track the calls and booked jobs that come from them.",
   image=('/img/who-we-serve-plumbing.webp', 1600, 893, 'A plumber fitting a pipe under a sink'),
+  focus='70% center',  # keeps both hands and the wrench in the taller crop
   sections=[
     ('cards', 'What does marketing for plumbers include?',
      "Marketing for plumbers is the work that helps homeowners find your plumbing company and call you. At Outwork'em Digital it covers your website, local SEO, Google Business Profile, reviews, Google Local Services Ads, and paid ads.",
@@ -101,6 +102,7 @@ ELECTRICIANS = dict(
   h1='SEO and Marketing for Electricians',
   intro="Outwork'em Digital builds SEO and marketing for electrical contractors who want more calls from Google Maps, local search, and paid ads. We manage your Google Business Profile, website, reviews, Local Services Ads, and PPC, and we report the calls and booked jobs each one brings.",
   image=('/img/who-we-serve-electrician.webp', 1600, 873, 'An electrician wiring an outlet box'),
+  focus='72% center',  # keeps the hands and outlet box in the taller crop
   sections=[
     ('cards', 'What does marketing for electricians include?',
      "Marketing for electricians is the work that helps homeowners and businesses find your electrical company and reach out. At Outwork'em Digital it covers local SEO, your website, reputation management, Google Local Services Ads, and PPC.",
@@ -155,7 +157,9 @@ ELECTRICIANS = dict(
 
 # Only what the program stylesheet lacks
 STYLE = '''<style>
-.tp-img{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tp-hero{grid-template-columns:1.05fr .95fr}
+.tp-img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);display:block}
+@media(max-width:1000px){.tp-hero{grid-template-columns:1fr}.tp-img{aspect-ratio:4/3}}
 .tp-narrow{max-width:860px;margin-inline:auto}
 .tp-narrow .pp-prose{margin:0 0 16px}
 .tp-narrow .pp-list{margin:22px 0}
@@ -286,7 +290,7 @@ def build(g):
   <nav class="pp-crumbs" aria-label="Breadcrumb"><ol>
     <li><a href="/">Home</a></li><li><a href="/who-we-serve/">Who We Serve</a></li><li><span aria-current="page">{d['crumb']}</span></li>
   </ol></nav>
-  <div class="pp-hero-grid">
+  <div class="pp-hero-grid tp-hero">
     <div>
       <div class="svc-chip">{ic('rocket_launch')}{d['chip']}</div>
       <h1>{d['h1']}</h1>
@@ -296,7 +300,7 @@ def build(g):
         <a class="pp-book" href="tel:8336951214">Or call 833-695-1214</a>
       </div>
     </div>
-    <img class="tp-img" src="{src}" width="{w}" height="{h}" alt="{alt}" fetchpriority="high" decoding="async">
+    <img class="tp-img" src="{src}" width="{w}" height="{h}" alt="{alt}" style="object-position:{d['focus']}" fetchpriority="high" decoding="async">
   </div>
 </section>
 
