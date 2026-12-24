@@ -115,7 +115,9 @@
 <link rel="stylesheet" href="/css/service.afac007f00.css">
 <link rel="stylesheet" href="/css/program.98f71ded88.css">
 <style>
-.tp-img{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tp-hero{grid-template-columns:1.05fr .95fr}
+.tp-img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);display:block}
+@media(max-width:1000px){.tp-hero{grid-template-columns:1fr}.tp-img{aspect-ratio:4/3}}
 .tp-narrow{max-width:860px;margin-inline:auto}
 .tp-narrow .pp-prose{margin:0 0 16px}
 .tp-narrow .pp-list{margin:22px 0}
@@ -476,7 +478,7 @@ try{if(localStorage.getItem('owd-theme-v2')==='light')
   <nav class="pp-crumbs" aria-label="Breadcrumb"><ol>
     <li><a href="/">Home</a></li><li><a href="/who-we-serve/">Who We Serve</a></li><li><span aria-current="page">Plumbers</span></li>
   </ol></nav>
-  <div class="pp-hero-grid">
+  <div class="pp-hero-grid tp-hero">
     <div>
       <div class="svc-chip"><span class="material-symbols-outlined" aria-hidden="true" data-icon="rocket_launch"></span>Plumbing Companies</div>
       <h1>SEO and Marketing for Plumbers</h1>
@@ -486,7 +488,7 @@ try{if(localStorage.getItem('owd-theme-v2')==='light')
         <a class="pp-book" href="tel:8336951214">Or call 833-695-1214</a>
       </div>
     </div>
-    <img class="tp-img" src="/img/who-we-serve-plumbing.webp" width="1600" height="893" alt="A plumber fitting a pipe under a sink" fetchpriority="high" decoding="async">
+    <img class="tp-img" src="/img/who-we-serve-plumbing.webp" width="1600" height="893" alt="A plumber fitting a pipe under a sink" style="object-position:70% center" fetchpriority="high" decoding="async">
   </div>
 </section>
 
