@@ -5,6 +5,7 @@
 
 Writes:
   marketing-programs/{local-seo,spark,expand,conquer}/index.html
+  who-we-serve/{plumbers,electricians}/index.html   (content in trades.py)
   css/program.<hash>.css   (base.css + program.css, content-hashed like the
                             other shared sheets; old program.*.css removed)
 
@@ -16,7 +17,7 @@ data-checkout / data-period and get their Stripe links from
 
 _src/ is in .vercelignore: none of this is deployed, only its output.
 """
-import glob, hashlib, html, json, os, re
+import glob, hashlib, html, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SRC = os.path.dirname(os.path.abspath(__file__))
@@ -745,4 +746,7 @@ for k in ORDER:
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(page(k))
     print('wrote', os.path.relpath(out, ROOT))
+sys.dont_write_bytecode = True
+import trades
+trades.build(globals())
 print('wrote', CSS_HREF)
