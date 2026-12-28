@@ -556,6 +556,8 @@ html[data-theme="dark"] .theme-toggle .t-dark{display:inline-block}
 .podcast-text h2{font-size:clamp(28px,4.5vw,42px);margin:16px 0 18px}
 .podcast-text p{font-family:var(--body);font-size:var(--fs-body);color:var(--copy);
   margin-bottom:26px}
+.podcast-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.podcast-page-link{font-family:var(--head);font-size:14px;font-weight:700;color:var(--orange-text);text-decoration:underline;text-underline-offset:4px}
 /* The platform pills are out of the markup: they were labels with grey dots
    standing in for the Spotify/Apple/YouTube marks. Rules kept so they can go
    back once real logos exist. */
@@ -1312,8 +1314,11 @@ a.f-social{width:44px;height:44px;text-decoration:none}
       <div class="kicker"><span class="label">Podcast</span><span class="rule"></span></div>
       <h2>Straight Talk on Growing Your Home Service Business</h2>
       <p>Every episode we sit down with contractors and industry experts to break down the strategies, wins, and hard lessons behind real, sustainable growth. No fluff, just insights you can use.</p>
-      <a class="btn-cta" href="https://www.youtube.com/channel/UC2lKfBAB2ymPLDRJ8gycFAA"
-         target="_blank" rel="noopener">Listen Now</a>
+      <div class="podcast-actions">
+        <a class="btn-cta" href="https://www.youtube.com/channel/UC2lKfBAB2ymPLDRJ8gycFAA"
+           target="_blank" rel="noopener">Listen Now</a>
+        <a class="podcast-page-link" href="/podcast/">Visit the podcast page</a>
+      </div>
     </div>
     <div class="podcast-player">
       <div class="episode-embed">
@@ -1396,6 +1401,7 @@ a.f-social{width:44px;height:44px;text-decoration:none}
           <li><a href="/marketing-programs/">Programs &amp; Pricing</a></li>
           <li><a href="/schedule/">Free Consultation</a></li>
           <li><a href="/home-service-marketing-academy/">Marketing Academy</a></li>
+          <li><a href="/podcast/">Podcast</a></li>
         </ul>
       </div>
       <div class="f-col">
