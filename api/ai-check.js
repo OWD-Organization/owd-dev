@@ -1,0 +1,29 @@
+// Prototype: website readiness check for AI visibility. It does not query any AI yet.
+const { checkSite } = require('./_lib/site');
+
+const clean = (v, max) => String(v || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  // Staging only until it has rate limiting and is approved for launch.
+  if (process.env.VERCEL_ENV === 'production') return res.status(404).json({ error: 'not_available' });
+  const url = clean(req.query.url, 200), trade = clean(req.query.trade, 60), city = clean(req.query.city, 60);
+  if (!url || !trade || !city) return res.status(400).json({ error: 'missing_fields' });
+  try {
+    const r = await checkSite(url, trade, city);
+    const score = Math.max(5, 100 - r.issues.reduce((n, i) => n + i.w, 0));
+    const level = bad => bad === 0 ? 'Good' : bad === 1 ? 'Fair' : 'Poor';
+    res.status(200).json({
+      name: r.name, domain: r.domain, score,
+      checks: [
+        ['Can AI read your site?', level((r.blockedBots.length ? 2 : 0) + (r.words < 250 ? 2 : 0))],
+        ['Does AI get you right?', level([r.tradeInHeadline, r.cityInHeadline, r.businessData].filter(x => !x).length)],
+        ['Can AI back you up?', level([r.reviews, r.credentials].filter(x => !x).length)],
+      ],
+      issues: r.issues.slice(0, 3).map(({ title, why }) => ({ title, why })),
+    });
+  } catch (e) {
+    console.error('ai-check', e.message);
+    res.status(422).json({ error: 'unreadable_site' });
+  }
+};
