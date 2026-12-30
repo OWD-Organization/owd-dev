@@ -58,6 +58,18 @@ function jsonLd(html) {
   return nodes;
 }
 
+// Words a headline may use for a trade other than the name picked in the form.
+const TRADE_WORDS = {
+  hvac: /hvac|air condition|heating|cooling|\bac\b|furnace/,
+  plumbing: /plumb/,
+  electrical: /electric/,
+  'tree service': /\btree/,
+  'turf cleaning': /turf/,
+  'pool service': /pool/,
+  'windows and exteriors': /window|exterior|siding/,
+  landscaping: /landscap|lawn/,
+};
+
 async function checkSite(input, trade, city) {
   const start = /^https?:\/\//i.test(input) ? input : 'https://' + input;
   const page = await safeFetch(start);
@@ -84,7 +96,7 @@ async function checkSite(input, trade, city) {
     llmsTxt,
     words: visible.trim().split(' ').length,
     title, h1, name,
-    tradeInHeadline: stems.every(w => head.includes(w)),
+    tradeInHeadline: TRADE_WORDS[trade.toLowerCase()]?.test(head) ?? stems.every(w => head.includes(w)),
     cityInHeadline: head.includes(town),
     cityOnPage: visible.toLowerCase().includes(town),
     businessData: Boolean(business),

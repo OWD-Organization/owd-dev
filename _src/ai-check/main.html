@@ -7,9 +7,24 @@
     <form id="acStart" class="ac-card">
       <label>Your website<input name="url" required maxlength="200" placeholder="yourcompany.com" autocomplete="url"></label>
       <div class="ac-two">
-        <label>Your trade<input name="trade" required maxlength="60" placeholder="Roofing"></label>
+        <label>Your trade<select name="trade" id="acTrade" required>
+          <option value="">Choose one</option>
+          <option value="HVAC">HVAC</option>
+          <option value="plumbing">Plumbing</option>
+          <option value="electrical">Electrical</option>
+          <option value="roofing">Roofing</option>
+          <option value="remodeling">Remodeling</option>
+          <option value="pressure washing">Pressure washing</option>
+          <option value="tree service">Tree service</option>
+          <option value="turf cleaning">Turf cleaning</option>
+          <option value="pool service">Pool service</option>
+          <option value="windows and exteriors">Windows and exteriors</option>
+          <option value="landscaping">Landscaping</option>
+          <option value="other">Other</option>
+        </select></label>
         <label>Your city<input name="city" required maxlength="60" placeholder="Phoenix, AZ"></label>
       </div>
+      <label id="acOtherWrap" hidden>Type your trade<input name="tradeOther" id="acOther" maxlength="60" placeholder="Tiny homes"></label>
       <button class="btn-cta" type="submit">Check my AI visibility</button>
       <p class="ac-error" id="acError" role="alert" hidden></p>
     </form>
@@ -34,19 +49,25 @@
   </div>
 
   <div data-step="result" hidden>
+    <h2 tabindex="-1" id="acSummary"></h2>
+    <p class="ac-lead" id="acSite"></p>
+
+    <h3>Website readiness</h3>
     <div class="ac-score">
       <div class="ac-ring" id="acScore"></div>
-      <div><h2 tabindex="-1" id="acVerdict"></h2><p id="acSite"></p></div>
+      <p class="ac-verdict" id="acVerdict"></p>
     </div>
     <ul class="ac-checks" id="acChecks"></ul>
+    <h3 id="acIssuesTitle"></h3>
+    <ol class="ac-issues" id="acIssues"></ol>
+    <p class="ac-note">An estimate from your home page, robots.txt and llms.txt. It does not measure your ranking.</p>
+
+    <h3>AI mentions</h3>
     <div class="ac-card">
-      <h3>What AI says when customers ask</h3>
       <ul class="ac-asked" id="acAsked"></ul>
       <p class="ac-note" id="acAskedNote"></p>
     </div>
-    <h3 id="acIssuesTitle"></h3>
-    <ol class="ac-issues" id="acIssues"></ol>
-    <p class="ac-note">The score is an estimate based on your home page, robots.txt and llms.txt. It does not measure your ranking.</p>
+
     <div class="ac-actions">
       <a class="btn-cta" href="/schedule/">Show me how to get named</a>
       <button type="button" class="ac-link" id="acAgain">Test another website</button>
