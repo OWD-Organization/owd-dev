@@ -1,5 +1,5 @@
 <section class="wrap ac">
-  <p class="ac-proto">Prototype for internal review. The AI questions are not connected yet, and nothing you type in the contact form is sent or saved.</p>
+  <p class="ac-proto">Prototype for internal review. AI answers come from a low-cost test setup with web search, not from the ChatGPT app. Nothing you type in the contact form is sent or saved.</p>
 
   <div data-step="start">
     <h1>When homeowners ask AI, does it name you?</h1>
@@ -16,7 +16,7 @@
   </div>
 
   <div data-step="running" hidden>
-    <h2 tabindex="-1">Reading your website</h2>
+    <h2 tabindex="-1">Reading your website and asking AI</h2>
     <p class="ac-lead" role="status">This usually takes under a minute.</p>
     <div class="ac-bar" aria-hidden="true"><span></span></div>
   </div>
@@ -42,7 +42,7 @@
     <div class="ac-card">
       <h3>What AI says when customers ask</h3>
       <ul class="ac-asked" id="acAsked"></ul>
-      <p class="ac-note">Not asked yet. This part is pending in the prototype and is not included in the score.</p>
+      <p class="ac-note" id="acAskedNote"></p>
     </div>
     <h3 id="acIssuesTitle"></h3>
     <ol class="ac-issues" id="acIssues"></ol>
