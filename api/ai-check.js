@@ -19,6 +19,7 @@ module.exports = async (req, res) => {
         ['Can AI read your site?', level((r.blockedBots.length ? 2 : 0) + (r.words < 250 ? 2 : 0))],
         ['Does AI get you right?', level([r.tradeInHeadline, r.cityInHeadline, r.businessData].filter(x => !x).length)],
         ['Can AI back you up?', level([r.reviews, r.credentials].filter(x => !x).length)],
+        ['llms.txt file', r.llmsTxt ? 'Found' : 'Not found'],
       ],
       issues: r.issues.slice(0, 3).map(({ title, why }) => ({ title, why })),
     });
