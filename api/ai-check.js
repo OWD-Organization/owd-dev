@@ -1,5 +1,6 @@
-// Prototype: website readiness check for AI visibility. It does not query any AI yet.
+// Prototype: website readiness check for AI visibility, plus three customer questions to an AI.
 const { checkSite } = require('./_lib/site');
+const { askAll } = require('./_lib/ai');
 
 const clean = (v, max) => String(v || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
 
@@ -12,6 +13,7 @@ module.exports = async (req, res) => {
   try {
     const r = await checkSite(url, trade, city);
     const score = Math.max(5, 100 - r.issues.reduce((n, i) => n + i.w, 0));
+    const asked = await askAll(r, trade, city);
     const level = bad => bad === 0 ? 'Good' : bad === 1 ? 'Fair' : 'Poor';
     res.status(200).json({
       name: r.name, domain: r.domain, score,
@@ -21,6 +23,7 @@ module.exports = async (req, res) => {
         ['Can AI back you up?', level([r.reviews, r.credentials].filter(x => !x).length)],
         ['llms.txt file', r.llmsTxt ? 'Found' : 'Not found'],
       ],
+      asked,
       issues: r.issues.slice(0, 3).map(({ title, why }) => ({ title, why })),
     });
   } catch (e) {

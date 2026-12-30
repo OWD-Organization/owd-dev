@@ -1,6 +1,6 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var start = $('acStart'), gate = $('acGate'), result = null, asked = null;
+  var start = $('acStart'), gate = $('acGate'), result = null;
 
   function show(step) {
     document.querySelectorAll('[data-step]').forEach(function (el) { el.hidden = el.dataset.step !== step; });
@@ -26,7 +26,6 @@
     e.preventDefault();
     $('acError').hidden = true;
     var data = new FormData(start);
-    asked = { trade: data.get('trade').trim(), city: data.get('city').trim() };
     show('running');
     fetch('/api/ai-check/?' + new URLSearchParams(data))
       .then(function (r) { return r.json().then(function (body) { if (!r.ok) throw body; return body; }); })
@@ -49,13 +48,15 @@
       el('strong', c[0], li);
       el('span', c[1], li);
     });
-    ['Who is the best ' + asked.trade + ' company in ' + asked.city + '?',
-     'I need ' + asked.trade + ' in ' + asked.city + '. Who should I call?',
-     'Is ' + (result.name || result.domain) + ' a good company?'].forEach(function (q) {
+    result.asked.forEach(function (a) {
       var li = el('li', '', $('acAsked'));
-      el('span', q, li);
-      el('span', 'Pending', li);
+      el('span', a.question, li);
+      el('span', a.result || 'Pending', li);
     });
+    var answered = result.asked.filter(function (a) { return a.result; }).length;
+    $('acAskedNote').textContent = answered
+      ? 'A snapshot from ' + new Date().toLocaleDateString('en-US') + '. AI answers change. Not included in the score.'
+      : 'Not asked yet. This part is not included in the score.';
     $('acIssuesTitle').textContent = result.issues.length ? 'What is holding you back' : 'No major problems found on your home page';
     result.issues.forEach(function (i) {
       var li = el('li', '', $('acIssues'));
