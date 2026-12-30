@@ -18,10 +18,10 @@ module.exports = async (req, res) => {
     res.status(200).json({
       name: r.name, domain: r.domain, score,
       checks: [
-        ['Can AI read your site?', level((r.blockedBots.length ? 2 : 0) + (r.words < 250 ? 2 : 0))],
-        ['Does AI get you right?', level([r.tradeInHeadline, r.cityInHeadline, r.businessData].filter(x => !x).length)],
-        ['Can AI back you up?', level([r.reviews, r.credentials].filter(x => !x).length)],
-        ['llms.txt file', r.llmsTxt ? 'Found' : 'Not found'],
+        ['Can AI read your site?', level((r.blockedBots.length ? 2 : 0) + (r.words < 250 ? 2 : 0)), 'robots.txt and the text on your home page'],
+        ['Does AI get you right?', level([r.tradeInHeadline, r.cityInHeadline, r.businessData].filter(x => !x).length), 'your headline and business details'],
+        ['Can AI back you up?', level([r.reviews, r.credentials].filter(x => !x).length), 'mentions of reviews and licenses'],
+        ['llms.txt file', r.llmsTxt ? 'Found' : 'Not found', 'the llms.txt address on your site'],
       ],
       asked,
       issues: r.issues.slice(0, 3).map(({ title, why }) => ({ title, why })),

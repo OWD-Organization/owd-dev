@@ -8,7 +8,7 @@
 .ac-card{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .ac-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .ac label{display:grid;gap:6px;font-family:var(--head);font-size:14px;font-weight:600}
-.ac input{width:100%;min-height:48px;padding:0 14px;border-radius:8px;border:1px solid var(--muted);background:var(--bg);color:var(--copy);font:inherit;font-weight:400}
+.ac input,.ac select{width:100%;min-height:48px;padding:0 14px;border-radius:8px;border:1px solid var(--muted);background:var(--bg);color:var(--copy);font:inherit;font-weight:400}
 .ac button.btn-cta{justify-content:center;border:0;cursor:pointer;min-height:48px}
 .ac-error{color:var(--orange-text);font-weight:600}
 .ac-bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
@@ -26,5 +26,7 @@
 .ac-note{font-size:13px;color:var(--muted);margin-top:12px}
 .ac-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:24px}
 .ac-link{background:none;border:0;color:var(--orange-text);text-decoration:underline;cursor:pointer;font:inherit;min-height:44px}
+.ac-checks small{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+.ac-verdict{font-family:var(--head);font-size:22px;font-weight:700}
 .ac [hidden]{display:none}
 @media(max-width:640px){.ac-two,.ac-checks{grid-template-columns:1fr}}
