@@ -65,6 +65,9 @@ async function checkSite(input, trade, city) {
   const origin = new URL(page.url).origin;
   let robots = '';
   try { const r = await safeFetch(origin + '/robots.txt'); if (r.status === 200) robots = r.text; } catch {}
+  // A real llms.txt is plain text; many sites answer 200 with an HTML "not found" page.
+  let llmsTxt = false;
+  try { const r = await safeFetch(origin + '/llms.txt'); llmsTxt = r.status === 200 && r.text.trim() !== '' && !/^\s*</.test(r.text); } catch {}
   const html = page.text;
   const visible = decode(html.replace(/<(script|style|noscript|svg)[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
   const title = decode((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').trim();
@@ -78,6 +81,7 @@ async function checkSite(input, trade, city) {
   const head = (title + ' ' + h1).toLowerCase();
   const facts = {
     blockedBots: blockedBots(robots),
+    llmsTxt,
     words: visible.trim().split(' ').length,
     title, h1, name,
     tradeInHeadline: stems.every(w => head.includes(w)),
@@ -103,6 +107,7 @@ function issues(f, city) {
   if (!f.businessData) add(15, 'Your business details are hard to confirm', 'Machines cannot easily tell who you are and where you work.');
   if (!f.reviews) add(15, 'Little proof AI can point to', 'Reviews help it back you up.');
   if (!f.credentials) add(5, 'Your credentials do not stand out', 'It has less reason to trust you over others.');
+  if (!f.llmsTxt) add(5, 'Your site has no llms.txt file', 'This optional file sums up your business for AI tools.');
   return out.sort((a, b) => b.w - a.w);
 }
 
