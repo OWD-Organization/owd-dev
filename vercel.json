@@ -386,42 +386,42 @@
     },
     {
       "source": "/hvac-marketing/local-seo",
-      "destination": "/home-service-marketing-academy/",
+      "destination": "/hvac-marketing/search-engine-optimization/local-seo-for-hvac-companies/",
       "permanent": true
     },
     {
       "source": "/hvac-marketing/local-seo/",
-      "destination": "/home-service-marketing-academy/",
+      "destination": "/hvac-marketing/search-engine-optimization/local-seo-for-hvac-companies/",
       "permanent": true
     },
     {
       "source": "/hvac-marketing/search-engine-optimization",
-      "destination": "/home-service-marketing-academy/",
+      "destination": "/hvac-marketing/search-engine-optimization/guide-to-seo-for-hvac-contractors/",
       "permanent": true
     },
     {
       "source": "/hvac-marketing/search-engine-optimization/",
-      "destination": "/home-service-marketing-academy/",
+      "destination": "/hvac-marketing/search-engine-optimization/guide-to-seo-for-hvac-contractors/",
       "permanent": true
     },
     {
       "source": "/hvac-marketing/website-design",
-      "destination": "/home-service-marketing-academy/",
+      "destination": "/hvac-marketing/website-design/guide-to-hvac-website-design/",
       "permanent": true
     },
     {
       "source": "/hvac-marketing/website-design/",
-      "destination": "/home-service-marketing-academy/",
+      "destination": "/hvac-marketing/website-design/guide-to-hvac-website-design/",
       "permanent": true
     },
     {
       "source": "/hvac-marketing/pay-per-click-advertising",
-      "destination": "/home-service-marketing-academy/",
+      "destination": "/hvac-marketing/pay-per-click-advertising/hvac-ppc-campaign-strategies/",
       "permanent": true
     },
     {
       "source": "/hvac-marketing/pay-per-click-advertising/",
-      "destination": "/home-service-marketing-academy/",
+      "destination": "/hvac-marketing/pay-per-click-advertising/hvac-ppc-campaign-strategies/",
       "permanent": true
     },
     {
